@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="你被邀请使用卡帕 · 卡帕">
 <meta name="twitter:description" content="好友邀请你使用卡帕：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/invite-zh-hans.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/zh-hans/invite/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="invite-missing" hidden>这个链接没有邀请码，请让好友再发一次。</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="invite-open" href="capa://invite">在卡帕中打开</a>
-        <a class="btn btn-ghost" id="invite-get" href="/zh-hans/support/">获取卡帕</a>
+        <a class="btn btn-ghost" id="invite-get" href="/zh-hans/app/">获取卡帕</a>
       </div>
       <ol class="invite-steps"><li>在 iPhone 上安装卡帕。</li><li>在卡帕中打开邀请，或在“我的 › 邀请好友”粘贴邀请码。</li><li>做出第一张照片，各得 50 点数。</li></ol>
     </div>
@@ -132,8 +134,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("invite-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("invite-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>

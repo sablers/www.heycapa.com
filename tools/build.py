@@ -29,7 +29,25 @@ VERIFY = {
 # query (invite and code links carry codes) and messages are scrubbed in before_send.
 POSTHOG_KEY = "phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL"
 POSTHOG_HOST = "https://us.i.posthog.com"
-APP_STORE_ID = ""  # numeric App Store id once Capa is public: adds the Safari smart app banner
+# App Store app "Capa: AI Photo Studio" (Apple ID 6847254800). The Safari smart app banner is on every page:
+# it shows nothing until the app is on the store, then "Get" (not installed) or "Open" (installed, with the
+# page's own address passed to the app as app-argument).
+APP_STORE_ID = "6847254800"
+# True once Capa is public on the App Store: "Get Capa" buttons and /app/ go to the store. Until then they
+# open the support page (beta), since the store page would say the app isn't available.
+APP_STORE_LIVE = False
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_STORE_ID}"
+# Google Play, once the Android app is public there. The link carries the invite/code link as the install
+# referrer, so the app reads it on first launch (Play Install Referrer API).
+PLAY_PACKAGE = "com.sablers.capa"
+PLAY_LIVE = False
+# Universal links / App Links: these paths open the app when it is installed (every language folder too).
+# The app handles /invite/ and /code/; /app/ just opens it (and sends everyone else to their store).
+APP_LINK_PATHS = ["invite", "code", "app"]
+APPLE_APP_ID = "4H4Z446LHS.com.sablers.capa"  # <Team ID>.<bundle id>
+# Android App Links: SHA-256 fingerprints of the signing certificates (Play Console › App integrity › App
+# signing key, plus the upload key for sideloaded builds). Empty: no assetlinks.json is written yet.
+ANDROID_CERT_SHA256 = []
 # IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
 # Pages workflow pings api.indexnow.org with the sitemap after each deploy.
 INDEXNOW_KEY = "46b5cd85451d3d20d99884517b163c5a"
@@ -150,7 +168,10 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None
     og = og or f"og/{prefix or 'en'}.png"
     og_alt = og_alt or re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c["home"]["h1"])).strip()
     other_locales = "\n".join(f'<meta property="og:locale:alternate" content="{l}">' for m, _, _, l in LANGS if m != mod)
-    itunes = f'\n<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">' if APP_STORE_ID else ""
+    # app-argument is the address as opened (query included), so "Open" in the banner lands on the same thing.
+    itunes = (f'\n<meta name="apple-itunes-app" id="itunes-app" content="app-id={APP_STORE_ID}, app-argument={DOMAIN}{base(prefix)}{slug}">'
+              f'\n<script>try{{document.getElementById("itunes-app").content="app-id={APP_STORE_ID}, app-argument={DOMAIN}"+location.pathname+location.search}}catch(e){{}}</script>'
+              if APP_STORE_ID and slug != "404" else "")
     verify = "".join(
         f'<meta name="{k}" content="{v}">\n'
         for k, v in VERIFY.items()
@@ -394,7 +415,6 @@ for mod, tag, prefix, locale in LANGS:
 
 # Invite links from the app: /invite/?code=ABC123 (English; the language detector forwards to
 # /ko/invite/?code=… etc.). The code is read in the browser; nothing is sent anywhere.
-APP_STORE_URL = None  # set once Capa is on the App Store; until then "Get Capa" opens the beta page
 INVITE = {
     "en": ("You're invited to Capa", "Your friend invited you to Capa, the AI photo studio you just chat with. Join with this code and make your first photo: you both get 50 credits.", "Invite code", "Copy code", "Copied!", "Open in Capa", "Get Capa", ["Get Capa on your iPhone.", "Open the invite in Capa, or paste the code in Profile › Invite friends.", "Make your first photo: 50 credits each."], "This invite link has no code. Ask your friend to send it again."),
     "ko": ("카파에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "카파에서 열기", "카파 받기", ["iPhone에 카파를 설치해요.", "카파에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
@@ -410,7 +430,7 @@ INVITE = {
 
 def invite(mod, prefix):
     title, lead, code, copy, copied, open_, get, steps, missing = INVITE[mod]
-    get_url = APP_STORE_URL or f"{base(prefix)}support/"
+    get_url = f"{base(prefix)}app/"
     lis = "".join(f"<li>{esc(t)}</li>" for t in steps)
     return f"""  <section class="doc invite" aria-labelledby="invite-title">
     <div class="wrap">
@@ -449,8 +469,14 @@ def invite(mod, prefix):
     btn.addEventListener("click", function () {{
       put().then(function () {{ btn.textContent = copied; setTimeout(function () {{ btn.textContent = copy; }}, 1600); }}, function () {{}});
     }});
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("invite-get").addEventListener("click", function () {{ put().catch(function () {{}}); }});
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("invite-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {{
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {{}});
+    }});
   }})();
   </script>"""
 
@@ -478,7 +504,7 @@ CODE = {
 
 def code_page(mod, prefix):
     title, lead, label, copy, copied, open_, get, steps, missing = CODE[mod]
-    get_url = APP_STORE_URL or f"{base(prefix)}support/"
+    get_url = f"{base(prefix)}app/"
     lis = "".join(f"<li>{esc(t)}</li>" for t in steps)
     return f"""  <section class="doc invite code-page" aria-labelledby="code-title">
     <div class="wrap">
@@ -518,8 +544,14 @@ def code_page(mod, prefix):
     btn.addEventListener("click", function () {{
       put().then(function () {{ btn.textContent = copied; setTimeout(function () {{ btn.textContent = copy; }}, 1600); }}, function () {{}});
     }});
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("code-get").addEventListener("click", function () {{ put().catch(function () {{}}); }});
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("code-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {{
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {{}});
+    }});
   }})();
   </script>"""
 
@@ -529,6 +561,85 @@ for mod, tag, prefix, locale in LANGS:
     title, lead = CODE[mod][0], CODE[mod][1]
     write(d + "code", page(mod, tag, prefix, locale, "code/", f"{title} · {C[mod]['name']}", lead, code_page(mod, prefix),
                            robots="noindex", og=f"og/{prefix or 'en'}.png", og_alt=title))
+
+# /app/: one link for "get the app". With Capa installed the link opens the app (universal link / App Link);
+# without it this page sends iPhones to the App Store and Android phones to Google Play, with ?link= (an
+# invite or code link) passed on as Play's install referrer. Desktops see the buttons.
+APP = {
+    "en": ("Get Capa", "The AI photo studio you just chat with: profile, ID and pet photos.", "Download on the App Store", "Get it on Google Play", "Capa is coming to the App Store soon. You can try the beta now.", "About the beta", "Capa for Android is coming soon."),
+    "ko": ("카파 받기", "대화만 하면 프로필·증명·반려동물 사진을 만들어 주는 AI 사진 스튜디오예요.", "App Store에서 받기", "Google Play에서 받기", "카파는 곧 App Store에 나와요. 지금은 베타로 써 볼 수 있어요.", "베타 안내 보기", "안드로이드용 카파도 곧 나와요."),
+    "ja": ("カパを入手", "話すだけでプロフィール・証明・ペットの写真を作れるAIフォトスタジオです。", "App Storeからダウンロード", "Google Playで手に入れよう", "カパはまもなくApp Storeに登場します。今はベータ版を試せます。", "ベータ版について", "Android版カパもまもなく登場します。"),
+    "zh_hans": ("获取卡帕", "聊聊天就能做头像、证件照和宠物照的 AI 照相馆。", "在 App Store 下载", "在 Google Play 获取", "卡帕即将登陆 App Store，现在可以先试用测试版。", "了解测试版", "安卓版卡帕也即将推出。"),
+    "zh_hant": ("取得卡帕", "聊聊天就能做大頭照、證件照和寵物照的 AI 照相館。", "在 App Store 下載", "在 Google Play 取得", "卡帕即將登上 App Store，現在可以先試用測試版。", "了解測試版", "Android 版卡帕也即將推出。"),
+    "es": ("Obtener Capa", "El estudio de fotos con IA con el que solo charlas: fotos de perfil, de carnet y de mascotas.", "Descargar en el App Store", "Disponible en Google Play", "Capa llegará pronto al App Store. Ya puedes probar la beta.", "Sobre la beta", "Capa para Android llegará pronto."),
+    "fr": ("Obtenir Capa", "Le studio photo IA avec qui il suffit de discuter : photos de profil, d'identité et d'animaux.", "Télécharger dans l'App Store", "Disponible sur Google Play", "Capa arrive bientôt sur l'App Store. Vous pouvez déjà essayer la bêta.", "À propos de la bêta", "Capa pour Android arrive bientôt."),
+    "de": ("Capa holen", "Das KI-Fotostudio, mit dem du einfach chattest: Profil-, Pass- und Haustierfotos.", "Laden im App Store", "Jetzt bei Google Play", "Capa kommt bald in den App Store. Die Beta kannst du schon jetzt testen.", "Zur Beta", "Capa für Android kommt bald."),
+    "pt_br": ("Baixar a Capa", "O estúdio de fotos com IA em que você só conversa: fotos de perfil, de documento e de pets.", "Baixar na App Store", "Disponível no Google Play", "A Capa chega em breve à App Store. Você já pode testar o beta.", "Sobre o beta", "A Capa para Android chega em breve."),
+}
+
+
+def app_page(mod, prefix):
+    title, lead, ios, android, soon, beta, android_soon = APP[mod]
+    ios_btn = (f'<a class="btn btn-primary" id="get-ios" href="{APP_STORE_URL}">{esc(ios)}</a>' if APP_STORE_LIVE
+               else f'<a class="btn btn-primary" href="{base(prefix)}support/">{esc(beta)}</a>')
+    play_btn = f'\n        <a class="btn btn-ghost" id="get-play" href="https://play.google.com/store/apps/details?id={PLAY_PACKAGE}">{esc(android)}</a>' if PLAY_LIVE else ""
+    notes = "".join(f'\n      <p class="note">{esc(t)}</p>' for t, on in ((soon, not APP_STORE_LIVE), (android_soon, not PLAY_LIVE)) if on)
+    return f"""  <section class="doc invite app-page" aria-labelledby="app-title">
+    <div class="wrap">
+      <img src="/assets/icon-512.png" alt="" width="72" height="72" class="invite-icon">
+      <h1 id="app-title">{esc(title)}</h1>
+      <p class="lead">{esc(lead)}</p>
+      <div class="cta-row">
+        {ios_btn}{play_btn}
+      </div>{notes}
+    </div>
+  </section>
+  <script>
+  (function () {{
+    var storeLive = {json.dumps(APP_STORE_LIVE)}, playLive = {json.dumps(PLAY_LIVE)};
+    // Only our own invite/code links are passed on.
+    var link = new URLSearchParams(location.search).get("link") || "";
+    if (!/^https:\\/\\/www\\.heycapa\\.com\\/([a-z]{{2}}(-[a-z]{{2,4}})?\\/)?(invite|code)\\/\\?code=[A-Za-z0-9-]{{1,20}}$/.test(link)) link = "";
+    var play = "https://play.google.com/store/apps/details?id={PLAY_PACKAGE}" + (link ? "&referrer=" + encodeURIComponent("link=" + link) : "");
+    var p = document.getElementById("get-play");
+    if (p) p.href = play;
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios && storeLive) location.replace({json.dumps(APP_STORE_URL)});
+    else if (/Android/.test(ua) && playLive) location.replace(play);
+    document.querySelectorAll(".lang-menu a[data-lang]").forEach(function (a) {{ a.href += location.search; }});
+  }})();
+  </script>"""
+
+
+for mod, tag, prefix, locale in LANGS:
+    d = f"{prefix}/" if prefix else ""
+    title, lead = APP[mod][0], APP[mod][1]
+    write(d + "app", page(mod, tag, prefix, locale, "app/", f"{title} · {C[mod]['name']}", lead, app_page(mod, prefix),
+                          robots="noindex", og=f"og/{prefix or 'en'}.png", og_alt=title))
+
+# Universal links (iOS): served at /.well-known/apple-app-site-association, no extension, no redirect. Only
+# www.heycapa.com can carry it: GitHub Pages answers the apex heycapa.com with a 301 to www, and Apple does not
+# follow redirects for this file. So links to share always start with https://www.heycapa.com/.
+WELL_KNOWN = ROOT / ".well-known"
+WELL_KNOWN.mkdir(exist_ok=True)
+components = []
+for path in APP_LINK_PATHS:
+    components += [{"/": f"/{path}", "comment": f"/{path}"}, {"/": f"/{path}/*"}, {"/": f"/*/{path}"}, {"/": f"/*/{path}/*"}]
+for c in components:
+    c.pop("comment", None)
+(WELL_KNOWN / "apple-app-site-association").write_text(json.dumps({
+    "applinks": {"details": [{"appIDs": [APPLE_APP_ID], "components": components}]},
+}, indent=2) + "\n", encoding="utf-8")
+# Android App Links: written once the signing certificate fingerprints are known.
+assetlinks = WELL_KNOWN / "assetlinks.json"
+if ANDROID_CERT_SHA256:
+    assetlinks.write_text(json.dumps([{
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {"namespace": "android_app", "package_name": PLAY_PACKAGE, "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
+    }], indent=2) + "\n", encoding="utf-8")
+elif assetlinks.exists():
+    assetlinks.unlink()
 
 # One 404 page for every language: GitHub Pages serves /404.html for every miss.
 nf = "\n".join(

@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="Vous avez reçu un code Capa · Capa">
 <meta name="twitter:description" content="Utilisez ce code dans Capa, le studio photo IA avec qui il suffit de discuter, pour recevoir des crédits ou un cadeau.">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/fr.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/fr/code/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="code-missing" hidden>Ce lien n&#x27;a pas de code. Demandez qu&#x27;on vous le renvoie.</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="code-open" href="capa://redeem">Utiliser dans Capa</a>
-        <a class="btn btn-ghost" id="code-get" href="/fr/support/">Obtenir Capa</a>
+        <a class="btn btn-ghost" id="code-get" href="/fr/app/">Obtenir Capa</a>
       </div>
       <ol class="invite-steps"><li>Installez Capa sur votre iPhone.</li><li>Touchez Utiliser dans Capa, ou collez le code dans Profil › Saisir un code.</li><li>Touchez Valider : c&#x27;est à vous.</li></ol>
     </div>
@@ -133,8 +135,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("code-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("code-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>
