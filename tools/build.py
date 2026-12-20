@@ -378,6 +378,18 @@ def block(text):
     return f"<p>{text}</p>"
 
 
+# Language-independent heading ids for the legal pages, by section position, so links such as
+# /ko/privacy/#deleting-your-account work in every language. Only the leading sections that come in the
+# same order in every language get one: after them the lists differ per country (legal basis, rights,
+# where data is processed…). Extend only after checking that every tools/i18n/*.py has the section there.
+LEGAL_ANCHORS = {
+    "privacy": ["on-your-phone", "ai-processing", "analytics", "news-notifications", "contact-feedback",
+                "purchases", "deleting-your-account"],
+    "terms": ["accounts", "your-photos", "acceptable-use", "ai-results", "credits-and-subscriptions",
+              "changes", "liability", "contact"],
+}
+
+
 def legal(mod, key):
     c = C[mod]
     d = c[key]
@@ -386,7 +398,7 @@ def legal(mod, key):
         head, *rows = d["table"]
         ths = "".join(f'<th scope="col">{x}</th>' for x in head)
         trs = "\n".join("          <tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows)
-        out.append(f"""      <h2>{d['table_h']}</h2>
+        out.append(f"""      <h2 id="what-we-collect">{d['table_h']}</h2>
       <div class="table-wrap"><table>
         <thead><tr>{ths}</tr></thead>
         <tbody>
@@ -394,10 +406,10 @@ def legal(mod, key):
         </tbody>
       </table></div>
       <p>{d['after_table']}</p>""")
+    anchors = LEGAL_ANCHORS.get(key, [])
     for i, (h, b) in enumerate(d["sections"]):
-        # Same id in every language (from the English title), so links like /ko/privacy/#deleting-your-account work.
-        slug = re.sub(r"[^a-z0-9]+", "-", C["en"][key]["sections"][i][0].lower()).strip("-")
-        out.append(f"      <h2 id=\"{slug}\">{h}</h2>\n      {block(b)}")
+        attr = f' id="{anchors[i]}"' if i < len(anchors) else ""
+        out.append(f"      <h2{attr}>{h}</h2>\n      {block(b)}")
     return '  <section class="doc">\n    <div class="wrap">\n' + "\n".join(out) + "\n    </div>\n  </section>"
 
 
