@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="你收到一組卡帕兌換碼 · 卡帕">
 <meta name="twitter:description" content="在卡帕（聊聊天就能做照片的 AI 照相館）中兌換這組碼，就能獲得點數或禮物。">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/zh-hant.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/zh-hant/code/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="code-missing" hidden>這個連結沒有兌換碼，請對方再傳一次。</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="code-open" href="capa://redeem">在卡帕中兌換</a>
-        <a class="btn btn-ghost" id="code-get" href="/zh-hant/support/">取得卡帕</a>
+        <a class="btn btn-ghost" id="code-get" href="/zh-hant/app/">取得卡帕</a>
       </div>
       <ol class="invite-steps"><li>在 iPhone 上安裝卡帕。</li><li>點「在卡帕中兌換」，或在「個人檔案 › 輸入兌換碼」貼上。</li><li>點兌換，馬上入帳。</li></ol>
     </div>
@@ -133,8 +135,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("code-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("code-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>

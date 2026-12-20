@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="카파에 초대받았어요 · 카파">
 <meta name="twitter:description" content="친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/invite-ko.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/ko/invite/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="invite-missing" hidden>초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요.</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="invite-open" href="capa://invite">카파에서 열기</a>
-        <a class="btn btn-ghost" id="invite-get" href="/ko/support/">카파 받기</a>
+        <a class="btn btn-ghost" id="invite-get" href="/ko/app/">카파 받기</a>
       </div>
       <ol class="invite-steps"><li>iPhone에 카파를 설치해요.</li><li>카파에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.</li><li>첫 사진을 만들면 둘 다 50 크레딧.</li></ol>
     </div>
@@ -132,8 +134,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("invite-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("invite-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>

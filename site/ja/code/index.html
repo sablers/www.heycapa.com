@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="カパのコードが届きました · カパ">
 <meta name="twitter:description" content="話すだけで写真を作れるAIフォトスタジオ「カパ」でこのコードを登録すると、クレジットやプレゼントがもらえます。">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/ja.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/ja/code/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="code-missing" hidden>このリンクにはコードがありません。もう一度送ってもらってください。</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="code-open" href="capa://redeem">カパで登録</a>
-        <a class="btn btn-ghost" id="code-get" href="/ja/support/">カパを入手</a>
+        <a class="btn btn-ghost" id="code-get" href="/ja/app/">カパを入手</a>
       </div>
       <ol class="invite-steps"><li>iPhoneにカパを入れます。</li><li>「カパで登録」をタップするか、プロフィール › コードを入力 にコードを貼り付けます。</li><li>登録をタップすればすぐに受け取れます。</li></ol>
     </div>
@@ -133,8 +135,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("code-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("code-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>

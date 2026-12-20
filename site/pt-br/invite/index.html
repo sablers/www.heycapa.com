@@ -66,6 +66,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <meta name="twitter:title" content="Você foi convidado para a Capa · Capa">
 <meta name="twitter:description" content="Um amigo convidou você para a Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.">
 <meta name="twitter:image" content="https://www.heycapa.com/assets/og/invite-pt-br.png">
+<meta name="apple-itunes-app" id="itunes-app" content="app-id=6847254800, app-argument=https://www.heycapa.com/pt-br/invite/">
+<script>try{document.getElementById("itunes-app").content="app-id=6847254800, app-argument=https://www.heycapa.com"+location.pathname+location.search}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -108,7 +110,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p class="note" id="invite-missing" hidden>Este link não tem código. Peça ao seu amigo para enviar de novo.</p>
       <div class="cta-row">
         <a class="btn btn-primary" id="invite-open" href="capa://invite">Abrir na Capa</a>
-        <a class="btn btn-ghost" id="invite-get" href="/pt-br/support/">Baixar a Capa</a>
+        <a class="btn btn-ghost" id="invite-get" href="/pt-br/app/">Baixar a Capa</a>
       </div>
       <ol class="invite-steps"><li>Instale a Capa no seu iPhone.</li><li>Abra o convite na Capa ou cole o código em Perfil › Convidar amigos.</li><li>Faça a primeira foto: 50 créditos para cada um.</li></ol>
     </div>
@@ -132,8 +134,14 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
     btn.addEventListener("click", function () {
       put().then(function () { btn.textContent = copied; setTimeout(function () { btn.textContent = copy; }, 1600); }, function () {});
     });
-    // Copy the code before leaving for the store, so it can be pasted in the app.
-    document.getElementById("invite-get").addEventListener("click", function () { put().catch(function () {}); });
+    // Leaving for the store: copy this link, so the app picks it up on first launch (a Paste button on Home;
+    // it also pastes in Enter a code), and hand it to /app/ for the Play Store install referrer.
+    var link = "https://www.heycapa.com" + location.pathname + "?code=" + encodeURIComponent(code);
+    var get = document.getElementById("invite-get");
+    get.href += "?link=" + encodeURIComponent(link);
+    get.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+    });
   })();
   </script>
 </main>
