@@ -394,8 +394,10 @@ def legal(mod, key):
         </tbody>
       </table></div>
       <p>{d['after_table']}</p>""")
-    for h, b in d["sections"]:
-        out.append(f"      <h2>{h}</h2>\n      {block(b)}")
+    for i, (h, b) in enumerate(d["sections"]):
+        # Same id in every language (from the English title), so links like /ko/privacy/#deleting-your-account work.
+        slug = re.sub(r"[^a-z0-9]+", "-", C["en"][key]["sections"][i][0].lower()).strip("-")
+        out.append(f"      <h2 id=\"{slug}\">{h}</h2>\n      {block(b)}")
     return '  <section class="doc">\n    <div class="wrap">\n' + "\n".join(out) + "\n    </div>\n  </section>"
 
 
