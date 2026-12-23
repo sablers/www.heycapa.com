@@ -46,8 +46,15 @@ PLAY_LIVE = False
 APP_LINK_PATHS = ["invite", "code", "app"]
 APPLE_APP_ID = "4H4Z446LHS.com.sablers.capa"  # <Team ID>.<bundle id>
 # Android App Links: SHA-256 fingerprints of the signing certificates (Play Console › App integrity › App
-# signing key, plus the upload key for sideloaded builds). Empty: no assetlinks.json is written yet.
-ANDROID_CERT_SHA256 = []
+# signing key, plus the upload key for sideloaded and Firebase App Distribution builds).
+ANDROID_CERT_SHA256 = [
+    # Play app signing key, as Play Console's own Digital Asset Links JSON lists it
+    "DF:98:07:DA:B5:14:DD:B4:64:E4:66:2F:15:1B:89:4B:BA:44:69:34:E8:20:18:29:92:4F:30:72:13:E3:9C:C4",
+    # Play app signing key shown as "in use" on the same screen
+    "80:13:16:8A:B0:4C:41:5C:38:92:A7:3B:3D:99:12:9D:8B:FA:3D:0B:11:85:36:C5:6E:2E:8D:A1:A1:96:2F:0C",
+    # Upload key capa-upload
+    "D9:A4:8E:50:1E:69:58:0D:46:C9:98:94:BA:5E:5E:2A:71:83:FF:1B:C4:73:47:B1:41:38:EB:78:C6:46:87:6F",
+]
 # IndexNow key (Bing, Naver, Yandex, Seznam). The key file is served at /<key>.txt and the
 # Pages workflow pings api.indexnow.org with the sitemap after each deploy.
 INDEXNOW_KEY = "46b5cd85451d3d20d99884517b163c5a"
