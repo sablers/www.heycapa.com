@@ -33,8 +33,8 @@ C = {
         ],
         "facts": ["Conviene saber", "Créditos claros y cuidado con tus fotos"],
         "fact_items": [
-            ["Pagas por foto", "Una foto suele costar 10 créditos y ves el precio antes de empezar. Si una foto falla, no se cobra. Al registrarte te regalamos 60 créditos."],
-            ["Primero charla, luego regístrate", "Habla con Capa como invitado. Inicia sesión con Apple o Google cuando quieras crear fotos."],
+            ["Pagas por foto", "Una foto suele costar 10 créditos y ves el precio antes de empezar. Si una foto falla, no se cobra. Te damos 30 créditos para probar y 30 más la primera vez que inicias sesión."],
+            ["Sin registrarte", "Habla con Capa y crea fotos al momento. Inicia sesión con Apple o Google solo si quieres."],
             ["Las fotos se borran solas", "Las fotos que subes se borran de nuestro servidor a los 7 días, y los resultados a los 30. {privacy}"],
         ],
         "privacy_link": "Política de privacidad",
@@ -50,8 +50,8 @@ C = {
         "faq_h": "Preguntas frecuentes",
         "faq": [
             ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Capa te muestra el precio antes de empezar y solo cobra las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
-            ["¿Hay créditos gratis?", "Sí. Al registrarte recibes 60 créditos. Los créditos de bienvenida caducan a los 30 días."],
-            ["¿Necesito una cuenta?", "Puedes chatear como invitado. Para crear fotos, inicia sesión con Apple o Google; así tus créditos, compras y fotos no se pierden si cambias de móvil."],
+            ["¿Hay créditos gratis?", "Sí. Recibes 30 créditos para empezar, una vez por móvil, y 30 más la primera vez que inicias sesión. Caducan a los 30 días."],
+            ["¿Necesito una cuenta?", "No. Puedes chatear y crear fotos sin cuenta. Inicia sesión con Apple o Google cuando quieras seguir con tus créditos y fotos en otro móvil."],
             ["¿Me aceptarán la foto de carnet?", "Capa sigue las normas de tamaño y fondo del documento que elijas, pero la decisión final siempre es del organismo que lo expide. Revisa los requisitos oficiales antes de presentarla."],
             ["¿Dónde se guardan mis fotos?", "Tu chat y tu Biblioteca se guardan en tu iPhone. Las fotos que envías se conservan en nuestro servidor un máximo de 7 días, y los resultados un máximo de 30, y después se borran automáticamente. Consulta la {privacy}."],
             ["¿Cómo elimino mi cuenta?", "Ve a Perfil → Eliminar cuenta. Tu cuenta, fotos, resultados, créditos y datos de inicio de sesión se borran de nuestro servidor al instante. Solo se guardan los registros de pago, durante 5 años y sin nada que te identifique, como exige la ley. Si tienes una suscripción, cancélala también en los Ajustes del iPhone."],
@@ -79,7 +79,7 @@ C = {
             ["Cómo usas la app: pantallas que abres, acciones como crear una foto o comprar, versión de la app, modelo del dispositivo, sistema, idioma y país, además de informes de errores y fallos (sin fotos ni textos)", "Para ver qué funciona y qué falla en la app y mejorarla", "Hasta 2 años"],
             ["Grabaciones de pantalla de tus sesiones en la app, con las fotos ocultas", "Para encontrar y corregir pantallas confusas y errores", "30 días"],
         ],
-        "after_table": "Puedes chatear como invitado sin iniciar sesión. Para crear fotos, inicias sesión con Apple o Google. Si con «Iniciar sesión con Apple» eliges ocultar tu correo, solo recibimos una dirección de reenvío privada. Eliminamos la ubicación y demás metadatos EXIF de las fotos al subirlas. No usamos rastreadores publicitarios ni vendemos tus datos. Antes de que la IA procese tus fotos por primera vez, la app te pide tu consentimiento. No extraemos ni guardamos rasgos faciales (datos biométricos) de tus fotos ni los usamos para reconocimiento facial o identificación.",
+        "after_table": "Puedes chatear y crear fotos sin iniciar sesión. Iniciar sesión con Apple o Google es opcional. Si con «Iniciar sesión con Apple» eliges ocultar tu correo, solo recibimos una dirección de reenvío privada. Eliminamos la ubicación y demás metadatos EXIF de las fotos al subirlas. No usamos rastreadores publicitarios ni vendemos tus datos. Antes de que la IA procese tus fotos por primera vez, la app te pide tu consentimiento. No extraemos ni guardamos rasgos faciales (datos biométricos) de tus fotos ni los usamos para reconocimiento facial o identificación.",
         "sections": [
             ["En tu iPhone", "Tu conversación, tu Biblioteca y las fotos que descargas se guardan en tu dispositivo. Puedes borrar el chat desde Perfil, y al eliminar la app se borran los datos locales. Capa solo pide acceso a la cámara y a la fototeca para que hagas o elijas fotos, y para guardar resultados cuando tocas descargar."],
             ["Procesamiento con IA", "Para crear imágenes y entender tus mensajes, las fotos y textos que envías los procesan proveedores de IA que actúan como encargados del tratamiento por cuenta nuestra, actualmente OpenAI, Anthropic (Claude, para los mensajes del chat), Google (Gemini), Topaz Labs, Let's Enhance (Claid.ai) y Recraft (Recraft, Inc., para logotipos e iconos; solo recibe la descripción en texto, nunca tus fotos), en Estados Unidos, y BytePlus (Seedream, BytePlus Pte. Ltd., Singapur; tratamiento en Malasia, Indonesia y la UE); cada solicitud va solo al proveedor que se encarga de ese tipo de foto. Solo los procesan para devolvernos un resultado y, según sus condiciones de API, no los usan por defecto para entrenar sus modelos. Las transferencias internacionales se realizan con garantías adecuadas, como las cláusulas contractuales tipo de la UE."],
@@ -100,7 +100,7 @@ C = {
         "h1": "Términos de uso",
         "intro": "Estos términos se aplican a <strong>Capa: AI Photo Studio</strong>, ofrecida por Sablers. Al usar Capa aceptas estos términos y el Contrato de Licencia de Usuario Final estándar de Apple.",
         "sections": [
-            ["Invitados y cuentas", "Puedes chatear con Capa como invitado. Para crear fotos necesitas una cuenta creada con Apple o Google. Mantén tu cuenta segura; eres responsable de lo que se haga con ella."],
+            ["Invitados y cuentas", "Puedes chatear con Capa y crear fotos como invitado. La cuenta, creada con Apple o Google, es opcional. Mantén tu cuenta segura; eres responsable de lo que se haga con ella."],
             ["Tus fotos", "Los derechos sobre las fotos que envías y los resultados que creas son tuyos. Solo nos permites tratarlos para prestarte el servicio. Sube únicamente fotos que tengas derecho a usar, y nunca fotos de otras personas sin su consentimiento."],
             ["Uso aceptable", "<ul><li>Nada de contenido ilegal, sexual, de odio o acoso, ni nada que perjudique a menores.</li><li>Nada de suplantar a otras personas, falsificar documentos de identidad ni intentar engañar a las autoridades.</li><li>Nada de intentar romper, sobrecargar o aplicar ingeniería inversa al servicio.</li></ul><p>Podemos rechazar peticiones o suspender cuentas que incumplan estas normas.</p>"],
             ["Resultados de la IA", "Los resultados los genera una IA y pueden contener errores. Las fotos de carnet y pasaporte siguen las normas del documento que elijas, pero es el organismo emisor quien decide si las acepta. Revisa los resultados antes de usarlos."],

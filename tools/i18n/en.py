@@ -33,8 +33,8 @@ C = {
         ],
         "facts": ["Good to know", "Fair credits, careful with your photos"],
         "fact_items": [
-            ["Pay per photo", "A photo is usually 10 credits, and the price shows before you start. Failed photos are free. Sign up and get 60 credits to try it."],
-            ["Chat first, sign in later", "Chat with Capa as a guest. Sign in with Apple or Google when you are ready to make photos."],
+            ["Pay per photo", "A photo is usually 10 credits, and the price shows before you start. Failed photos are free. You get 30 credits to try it, and 30 more when you first sign in."],
+            ["No sign-up needed", "Chat with Capa and make photos right away. Sign in with Apple or Google only if you want to."],
             ["Photos are deleted on a timer", "Uploads leave our server after 7 days and results after 30 days. {privacy}"],
         ],
         "privacy_link": "Privacy policy",
@@ -50,8 +50,8 @@ C = {
         "faq_h": "Questions",
         "faq": [
             ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Capa shows the price before it starts and only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],
-            ["Do I get free credits?", "Yes. When you sign up you get 60 credits. Welcome credits expire after 30 days."],
-            ["Do I need an account?", "You can chat as a guest. To make photos, sign in with Apple or Google so your credits, purchases and photos stay safe if you change phones."],
+            ["Do I get free credits?", "Yes. You get 30 credits to start, once per phone, and 30 more the first time you sign in. They expire after 30 days."],
+            ["Do I need an account?", "No. You can chat and make photos without one. Sign in with Apple or Google when you want your credits and photos to follow you to another phone."],
             ["Will my ID photo be accepted?", "Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit."],
             ["Where are my photos stored?", "Your chat and Library are saved on your iPhone. Photos you send are kept on our server for up to 7 days, and results for up to 30 days, then deleted automatically. See the {privacy}."],
             ["How do I delete my account?", "Go to Profile → Delete account. Your account, photos, results, credits and sign-in details are removed from our server right away. Only payment records are kept, for 5 years and without anything that identifies you, as the law requires. If you subscribe, also cancel the subscription in your iPhone Settings."],
@@ -79,7 +79,7 @@ C = {
             ["How you use the app: screens you open, actions such as starting a photo or a purchase, app version, device model, OS, language and country, plus error and crash reports (no photos or text)", "To see where the app works or breaks and improve it", "Up to 2 years"],
             ["Screen recordings of app sessions, with photos hidden", "To find and fix confusing screens and bugs", "30 days"],
         ],
-        "after_table": "You can chat as a guest without signing in. To make photos you sign in with Apple or Google. With Sign in with Apple you can hide your email, in which case we receive a private relay address. We strip location and other EXIF metadata from photos when they are uploaded. We do not use advertising trackers and we do not sell your data. Before your photos are first processed by AI, the app asks for your consent. We don't extract or store facial features (biometric data) from your photos, and we don't use them for face recognition or identification.",
+        "after_table": "You can chat and make photos without signing in. Signing in with Apple or Google is optional. With Sign in with Apple you can hide your email, in which case we receive a private relay address. We strip location and other EXIF metadata from photos when they are uploaded. We do not use advertising trackers and we do not sell your data. Before your photos are first processed by AI, the app asks for your consent. We don't extract or store facial features (biometric data) from your photos, and we don't use them for face recognition or identification.",
         "sections": [
             ["On your iPhone", "Your conversation, Library and downloaded photos are stored on your device. You can clear the chat in Profile, and deleting the app removes local data. Capa asks for camera and photo library access only so you can take or pick photos, and to save results when you tap download."],
             ["AI processing", "To create images and understand your messages, the photos and text you send are processed by AI service providers working on our behalf, currently OpenAI (United States), Anthropic (Claude, for chat messages; Anthropic, PBC, United States), Google Gemini (Google LLC, United States), Topaz Labs (United States), Claid.ai (Let's Enhance Inc., United States), Recraft (Recraft, Inc., United States; logos and icons, receives only the text description, never your photos) and BytePlus Seedream (BytePlus Pte. Ltd., Singapore; processed in Malaysia, Indonesia and the EU); a request goes only to the provider that handles that kind of photo. They process the data only to return a result to us, and under their API terms they do not use it to train their models by default."],
@@ -101,7 +101,7 @@ C = {
         "h1": "Terms of Use",
         "intro": "These terms apply to <strong>Capa: AI Photo Studio</strong>, provided by Sablers. By using Capa you agree to them and to Apple’s Standard Licensed Application End User License Agreement.",
         "sections": [
-            ["Guests and accounts", "You can chat with Capa as a guest. Making photos requires an account created with Sign in with Apple or Google. Keep your account secure; you are responsible for activity on it."],
+            ["Guests and accounts", "You can chat with Capa and make photos as a guest. An account, created with Sign in with Apple or Google, is optional. Keep your account secure; you are responsible for activity on it."],
             ["Your photos", "You keep the rights to the photos you send and the results you create. You let us process them only to provide the service. Upload only photos you have the right to use, and never photos of other people without their consent."],
             ["Acceptable use", "<ul><li>No illegal, sexual, hateful or harassing content, and nothing that harms minors.</li><li>No impersonation, fake identity documents or attempts to mislead officials.</li><li>No attempts to break, overload or reverse-engineer the service.</li></ul><p>We may refuse requests or suspend accounts that break these rules.</p>"],
             ["AI results", "Results are made by AI and can contain mistakes. ID and passport photos follow the rules for the document you choose, but the issuing office decides whether to accept them. Check results before you use them."],

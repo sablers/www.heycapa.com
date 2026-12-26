@@ -33,8 +33,8 @@ C = {
         ],
         "facts": ["Bom saber", "Créditos justos e cuidado com as suas fotos"],
         "fact_items": [
-            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e o preço aparece antes de começar. Se a foto falhar, não é cobrada. Ao se cadastrar, você ganha 60 créditos."],
-            ["Converse primeiro, cadastre-se depois", "Converse com a Capa como visitante. Entre com Apple ou Google quando quiser criar fotos."],
+            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e o preço aparece antes de começar. Se a foto falhar, não é cobrada. Você ganha 30 créditos para testar e mais 30 ao entrar pela primeira vez."],
+            ["Sem cadastro", "Converse com a Capa e crie fotos na hora. Entre com Apple ou Google só se quiser."],
             ["As fotos são apagadas automaticamente", "As fotos enviadas saem do nosso servidor depois de 7 dias, e os resultados depois de 30. {privacy}"],
         ],
         "privacy_link": "Política de privacidade",
@@ -50,8 +50,8 @@ C = {
         "faq_h": "Perguntas frequentes",
         "faq": [
             ["Como funcionam os créditos?", "Cada foto custa créditos: normalmente 10, e 5 para melhorar a qualidade. A Capa mostra o preço antes de começar e só cobra as fotos entregues, então uma foto que falhou não custa nada. Os planos adicionam créditos todo mês, e os pacotes de créditos nunca expiram."],
-            ["Tem créditos grátis?", "Tem. Ao se cadastrar, você recebe 60 créditos. Os créditos de boas-vindas expiram em 30 dias."],
-            ["Preciso de uma conta?", "Você pode conversar como visitante. Para criar fotos, entre com Apple ou Google; assim seus créditos, compras e fotos não se perdem se você trocar de celular."],
+            ["Tem créditos grátis?", "Tem. Você recebe 30 créditos para começar, uma vez por celular, e mais 30 ao entrar pela primeira vez. Eles expiram em 30 dias."],
+            ["Preciso de uma conta?", "Não. Você pode conversar e criar fotos sem conta. Entre com Apple ou Google quando quiser continuar com seus créditos e fotos em outro celular."],
             ["Minha foto 3x4 vai ser aceita?", "A Capa segue as regras de tamanho e fundo do documento escolhido, mas quem decide é sempre o órgão emissor. Confira os requisitos oficiais antes de enviar."],
             ["Onde ficam minhas fotos?", "Sua conversa e sua Biblioteca ficam salvas no seu iPhone. As fotos que você envia ficam no nosso servidor por até 7 dias, e os resultados por até 30 dias; depois são apagados automaticamente. Veja a {privacy}."],
             ["Como excluo minha conta?", "Vá em Perfil → Excluir conta. Sua conta, fotos, resultados, créditos e dados de login são apagados do nosso servidor na hora. Só os registros de pagamento ficam guardados, por 5 anos e sem nada que identifique você, como exige a lei. Se você tiver uma assinatura, cancele também nos Ajustes do iPhone."],
@@ -79,7 +79,7 @@ C = {
             ["Como você usa o app: telas que abre, ações como criar uma foto ou comprar, versão do app, modelo do aparelho, sistema, idioma e país, além de relatórios de erros e falhas (sem fotos nem textos)", "Para entender o que funciona ou trava no app e melhorá-lo", "Até 2 anos"],
             ["Gravações de tela das suas sessões no app, com as fotos ocultas", "Para encontrar e corrigir telas confusas e erros", "30 dias"],
         ],
-        "after_table": "Você pode conversar como visitante sem fazer login. Para criar fotos, você entra com Apple ou Google. Se escolher ocultar seu e-mail em “Iniciar sessão com a Apple”, recebemos apenas um endereço de retransmissão privado. Removemos a localização e outros metadados EXIF das fotos no envio. Não usamos rastreadores de publicidade e não vendemos seus dados. Antes de suas fotos serem processadas por IA pela primeira vez, o app pede seu consentimento. Não extraímos nem guardamos características faciais (dados biométricos) das suas fotos, nem as usamos para reconhecimento facial ou identificação.",
+        "after_table": "Você pode conversar e criar fotos sem fazer login. Entrar com Apple ou Google é opcional. Se escolher ocultar seu e-mail em “Iniciar sessão com a Apple”, recebemos apenas um endereço de retransmissão privado. Removemos a localização e outros metadados EXIF das fotos no envio. Não usamos rastreadores de publicidade e não vendemos seus dados. Antes de suas fotos serem processadas por IA pela primeira vez, o app pede seu consentimento. Não extraímos nem guardamos características faciais (dados biométricos) das suas fotos, nem as usamos para reconhecimento facial ou identificação.",
         "sections": [
             ["No seu iPhone", "Sua conversa, sua Biblioteca e as fotos baixadas ficam no seu aparelho. Você pode limpar a conversa no Perfil, e apagar o app remove os dados locais. A Capa só pede acesso à câmera e às fotos para você tirar ou escolher fotos, e para salvar os resultados quando você toca em baixar."],
             ["Processamento por IA", "Para criar as imagens e entender suas mensagens, as fotos e textos enviados são processados por provedores de IA que atuam como operadores em nosso nome, hoje OpenAI, Anthropic (Claude, para as mensagens do chat), Google (Gemini), Topaz Labs, Let's Enhance (Claid.ai) e Recraft (Recraft, Inc., para logotipos e ícones; recebe só a descrição em texto, nunca suas fotos), nos Estados Unidos, e BytePlus (Seedream, BytePlus Pte. Ltd., Singapura; processamento na Malásia, Indonésia e UE); cada pedido vai só para o provedor responsável por aquele tipo de foto. Eles só processam os dados para nos devolver um resultado e, pelos termos da API, não os usam por padrão para treinar modelos. As transferências internacionais seguem as salvaguardas previstas na LGPD."],
@@ -100,7 +100,7 @@ C = {
         "h1": "Termos de uso",
         "intro": "Estes termos valem para o <strong>Capa: AI Photo Studio</strong>, oferecido pela Sablers. Ao usar a Capa, você concorda com eles e com o Contrato de Licença de Usuário Final padrão da Apple.",
         "sections": [
-            ["Visitantes e contas", "Você pode conversar com a Capa como visitante. Para criar fotos, é preciso uma conta criada com Apple ou Google. Mantenha sua conta segura; você é responsável pelo que for feito nela."],
+            ["Visitantes e contas", "Você pode conversar com a Capa e criar fotos como visitante. A conta, criada com Apple ou Google, é opcional. Mantenha sua conta segura; você é responsável pelo que for feito nela."],
             ["Suas fotos", "Os direitos sobre as fotos que você envia e os resultados que cria são seus. Você nos autoriza a tratá-los apenas para prestar o serviço. Envie só fotos que você tem direito de usar e nunca fotos de outras pessoas sem o consentimento delas."],
             ["Uso permitido", "<ul><li>Nada de conteúdo ilegal, sexual, de ódio ou assédio, nem nada que prejudique menores.</li><li>Nada de se passar por outra pessoa, falsificar documentos de identidade ou tentar enganar autoridades.</li><li>Nada de tentar quebrar, sobrecarregar ou fazer engenharia reversa do serviço.</li></ul><p>Podemos recusar pedidos ou suspender contas que descumpram essas regras.</p>"],
             ["Resultados da IA", "Os resultados são gerados por IA e podem ter erros. Fotos 3x4 e de passaporte seguem as regras do documento escolhido, mas é o órgão emissor que decide se as aceita. Confira os resultados antes de usar."],
