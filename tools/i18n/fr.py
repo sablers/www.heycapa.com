@@ -6,7 +6,7 @@ C = {
     "lang_label": "Langue",
     "footer": "© 2026 Sablers. Capa est une app Sablers.",
     "updated": "Dernière mise à jour",
-    "date": "26 décembre 2026",
+    "date": "27 décembre 2026",
     "home": {
         "title": "Capa : studio photo IA · Photos d’identité, de profil et d’animaux, il suffit de demander",
         "desc": "Capa est un phoque noir avec un appareil photo. Dites-lui ce qu’il vous faut : à partir de vos propres photos, il réalise photos d’identité et de passeport, portraits de profil et photos de votre animal.",

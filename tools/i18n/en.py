@@ -6,7 +6,7 @@ C = {
     "lang_label": "Language",
     "footer": "© 2026 Sablers. Capa is made by Sablers.",
     "updated": "Last updated",
-    "date": "December 26, 2026",
+    "date": "December 27, 2026",
     "home": {
         "title": "Capa: AI Photo Studio · ID, profile and pet photos by chat",
         "desc": "Capa is a black seal with a camera. Tell it what you need and it makes ID and passport photos, profile headshots and pet portraits from your own photos.",
