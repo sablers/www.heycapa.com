@@ -401,8 +401,11 @@ def legal(mod, key):
         </tbody>
       </table></div>
       <p>{d['after_table']}</p>""")
-    for h, b in d["sections"]:
-        out.append(f"      <h2>{h}</h2>\n      {block(b)}")
+    # A third item is the heading's id, the same in every language, for links from outside
+    # (Google Play's account deletion URL is /privacy/#deleting-your-account).
+    for h, b, *anchor in d["sections"]:
+        attr = f' id="{anchor[0]}"' if anchor else ""
+        out.append(f"      <h2{attr}>{h}</h2>\n      {block(b)}")
     return '  <section class="doc">\n    <div class="wrap">\n' + "\n".join(out) + "\n    </div>\n  </section>"
 
 
