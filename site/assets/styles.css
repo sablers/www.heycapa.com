@@ -127,7 +127,8 @@ h3 { font-size: 22px; font-weight: 700; }
 .doc .wrap { max-width: 760px; }
 .doc h1 { font-size: clamp(32px, 5vw, 44px); margin: 0 0 8px; }
 .doc .meta { color: var(--ink-3); font-size: 15px; margin: 0 0 32px; }
-.doc h2 { font-size: 22px; margin: 36px 0 10px; }
+/* scroll-margin: a link to a section must clear the sticky header (two rows on phones) */
+.doc h2 { font-size: 22px; margin: 36px 0 10px; scroll-margin-top: 120px; }
 .doc p, .doc li { color: var(--ink-2); }
 .doc strong { color: var(--ink); }
 .doc ul { padding-left: 1.2em; }
