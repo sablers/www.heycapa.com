@@ -6,7 +6,8 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. Capa es una app de Sablers.",
     "updated": "Última actualización",
-    "date": "26 de diciembre de 2026",
+    "privacy_date": "26 de diciembre de 2026",
+    "terms_date": "21 de diciembre de 2026",
     "home": {
         "title": "Capa: estudio de fotos con IA · Fotos de carnet, de perfil y de mascotas con solo pedirlas",
         "desc": "Capa es una foca negra con una cámara. Dile qué necesitas y, a partir de tus propias fotos, te hace fotos de carnet y pasaporte, retratos de perfil y fotos de tu mascota.",

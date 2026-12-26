@@ -6,7 +6,8 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. A Capa é um app da Sablers.",
     "updated": "Última atualização",
-    "date": "26 de dezembro de 2026",
+    "privacy_date": "26 de dezembro de 2026",
+    "terms_date": "21 de dezembro de 2026",
     "home": {
         "title": "Capa: estúdio de fotos com IA · Fotos 3x4, de perfil e de pet é só pedir",
         "desc": "A Capa é uma foca preta com uma câmera. Diga do que você precisa e, a partir das suas próprias fotos, ela faz fotos 3x4 e de passaporte, fotos de perfil e retratos do seu pet.",
