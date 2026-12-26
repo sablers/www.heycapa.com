@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Gut zu wissen", "Faire Credits, sorgfältiger Umgang mit deinen Fotos"],
         "fact_items": [
-            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und der Preis steht vor dem Start fest. Misslungene Fotos sind kostenlos. Zur Anmeldung schenken wir dir 60 Credits."],
+            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und du kannst Capa vor dem Start nach dem Preis fragen. Misslungene Fotos sind kostenlos. Zur Anmeldung schenken wir dir 60 Credits."],
             ["Erst chatten, später anmelden", "Chatte als Gast mit Capa. Melde dich mit Apple oder Google an, wenn du Fotos erstellen willst."],
             ["Fotos werden automatisch gelöscht", "Hochgeladene Fotos werden nach 7 Tagen von unserem Server gelöscht, Ergebnisse nach 30 Tagen. {privacy}"],
         ],
@@ -49,7 +49,7 @@ C = {
         "beta": ["Bei der Beta mitmachen", "Capa ist in der TestFlight-Beta. Schick uns die E-Mail-Adresse deiner Apple-ID, die du für TestFlight nutzt, und wir senden dir eine Einladung."],
         "faq_h": "Häufige Fragen",
         "faq": [
-            ["Wie funktionieren Credits?", "Jedes Foto kostet Credits: meist 10, beim Hochskalieren 5. Capa zeigt dir den Preis vor dem Start und berechnet nur die Fotos, die tatsächlich fertig werden – ein misslungenes Foto kostet nichts. Abos bringen jeden Monat Credits, und Credit-Pakete verfallen nie."],
+            ["Wie funktionieren Credits?", "Jedes Foto kostet Credits: meist 10, beim Hochskalieren 5. Frag Capa vor dem Start einfach nach dem Preis. Berechnet werden nur die Fotos, die tatsächlich fertig werden – ein misslungenes Foto kostet nichts. Abos bringen jeden Monat Credits, und Credit-Pakete verfallen nie."],
             ["Gibt es Gratis-Credits?", "Ja. Bei der Anmeldung bekommst du 60 Credits. Die Willkommens-Credits verfallen nach 30 Tagen."],
             ["Brauche ich ein Konto?", "Chatten kannst du als Gast. Um Fotos zu erstellen, meldest du dich mit Apple oder Google an – so bleiben Credits, Käufe und Fotos erhalten, wenn du das Handy wechselst."],
             ["Wird mein Passbild akzeptiert?", "Capa hält sich an die Vorgaben zu Format und Hintergrund für das gewählte Dokument, die letzte Entscheidung trifft aber immer die ausstellende Behörde. Prüfe die offiziellen Anforderungen, bevor du es einreichst."],
@@ -104,7 +104,7 @@ C = {
             ["Deine Fotos", "Die Rechte an den Fotos, die du schickst, und an den Ergebnissen bleiben bei dir. Du erlaubst uns, sie ausschließlich zur Bereitstellung des Dienstes zu verarbeiten. Lade nur Fotos hoch, die du verwenden darfst, und niemals Fotos anderer Personen ohne deren Einwilligung."],
             ["Zulässige Nutzung", "<ul><li>Keine rechtswidrigen, sexuellen, hasserfüllten oder belästigenden Inhalte und nichts, was Minderjährigen schadet.</li><li>Kein Identitätsmissbrauch, keine gefälschten Ausweisdokumente und keine Versuche, Behörden zu täuschen.</li><li>Keine Versuche, den Dienst zu stören, zu überlasten oder zurückzuentwickeln.</li></ul><p>Anfragen, die gegen diese Regeln verstoßen, können wir ablehnen und betroffene Konten sperren.</p>"],
             ["KI-Ergebnisse", "Die Ergebnisse werden von einer KI erstellt und können Fehler enthalten. Pass- und Ausweisbilder folgen den Vorgaben für das gewählte Dokument, ob sie akzeptiert werden, entscheidet aber die ausstellende Behörde. Prüfe die Ergebnisse vor der Verwendung."],
-            ["Credits und Abos", "Jedes Foto hat einen Credit-Preis, den Capa vor dem Start anzeigt; berechnet werden nur fertige Fotos. Willkommens-Credits verfallen nach 30 Tagen, Abo-Credits mit der nächsten Verlängerung, Credit-Pakete verfallen nie. Credits haben keinen Geldwert und sind nicht übertragbar. Abos verlängern sich automatisch, bis du sie in den Einstellungen deiner Apple-ID kündigst. Zahlungen und Erstattungen wickelt Apple nach seinen Bedingungen ab."],
+            ["Credits und Abos", "Jedes Foto hat einen Credit-Preis, den du vor dem Start bei Capa erfragen kannst; berechnet werden nur fertige Fotos. Willkommens-Credits verfallen nach 30 Tagen, Abo-Credits mit der nächsten Verlängerung, Credit-Pakete verfallen nie. Credits haben keinen Geldwert und sind nicht übertragbar. Abos verlängern sich automatisch, bis du sie in den Einstellungen deiner Apple-ID kündigst. Zahlungen und Erstattungen wickelt Apple nach seinen Bedingungen ab."],
             ["Änderungen am Dienst", "Capa befindet sich in der Beta und kann sich ändern, pausieren oder eingestellt werden. Wichtige Änderungen kündigen wir nach Möglichkeit in der App an."],
             ["Haftung", "Capa wird „wie besehen“ bereitgestellt. Soweit gesetzlich zulässig, haftet Sablers nicht für mittelbare Schäden aus der Nutzung des Dienstes. Die Haftung für Vorsatz und grobe Fahrlässigkeit sowie deine gesetzlichen Verbraucherrechte bleiben unberührt."],
             ["Kontakt", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],

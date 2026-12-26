@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Bom saber", "Créditos justos e cuidado com as suas fotos"],
         "fact_items": [
-            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e o preço aparece antes de começar. Se a foto falhar, não é cobrada. Ao se cadastrar, você ganha 60 créditos."],
+            ["Você paga por foto", "Uma foto costuma custar 10 créditos, e você pode perguntar o preço à Capa antes de começar. Se a foto falhar, não é cobrada. Ao se cadastrar, você ganha 60 créditos."],
             ["Converse primeiro, cadastre-se depois", "Converse com a Capa como visitante. Entre com Apple ou Google quando quiser criar fotos."],
             ["As fotos são apagadas automaticamente", "As fotos enviadas saem do nosso servidor depois de 7 dias, e os resultados depois de 30. {privacy}"],
         ],
@@ -49,7 +49,7 @@ C = {
         "beta": ["Participar do beta", "A Capa está em beta no TestFlight. Mande para a gente o e-mail do Apple ID que você usa no TestFlight e enviaremos um convite."],
         "faq_h": "Perguntas frequentes",
         "faq": [
-            ["Como funcionam os créditos?", "Cada foto custa créditos: normalmente 10, e 5 para melhorar a qualidade. A Capa mostra o preço antes de começar e só cobra as fotos entregues, então uma foto que falhou não custa nada. Os planos adicionam créditos todo mês, e os pacotes de créditos nunca expiram."],
+            ["Como funcionam os créditos?", "Cada foto custa créditos: normalmente 10, e 5 para melhorar a qualidade. Você pode perguntar o preço à Capa antes de começar. A Capa só cobra as fotos entregues, então uma foto que falhou não custa nada. Os planos adicionam créditos todo mês, e os pacotes de créditos nunca expiram."],
             ["Tem créditos grátis?", "Tem. Ao se cadastrar, você recebe 60 créditos. Os créditos de boas-vindas expiram em 30 dias."],
             ["Preciso de uma conta?", "Você pode conversar como visitante. Para criar fotos, entre com Apple ou Google; assim seus créditos, compras e fotos não se perdem se você trocar de celular."],
             ["Minha foto 3x4 vai ser aceita?", "A Capa segue as regras de tamanho e fundo do documento escolhido, mas quem decide é sempre o órgão emissor. Confira os requisitos oficiais antes de enviar."],
@@ -104,7 +104,7 @@ C = {
             ["Suas fotos", "Os direitos sobre as fotos que você envia e os resultados que cria são seus. Você nos autoriza a tratá-los apenas para prestar o serviço. Envie só fotos que você tem direito de usar e nunca fotos de outras pessoas sem o consentimento delas."],
             ["Uso permitido", "<ul><li>Nada de conteúdo ilegal, sexual, de ódio ou assédio, nem nada que prejudique menores.</li><li>Nada de se passar por outra pessoa, falsificar documentos de identidade ou tentar enganar autoridades.</li><li>Nada de tentar quebrar, sobrecarregar ou fazer engenharia reversa do serviço.</li></ul><p>Podemos recusar pedidos ou suspender contas que descumpram essas regras.</p>"],
             ["Resultados da IA", "Os resultados são gerados por IA e podem ter erros. Fotos 3x4 e de passaporte seguem as regras do documento escolhido, mas é o órgão emissor que decide se as aceita. Confira os resultados antes de usar."],
-            ["Créditos e assinaturas", "Cada foto tem um preço em créditos que a Capa mostra antes de começar; só são cobradas as fotos entregues. Créditos de boas-vindas expiram em 30 dias, os da assinatura na renovação seguinte, e os pacotes de créditos nunca expiram. Créditos não têm valor em dinheiro e não podem ser transferidos. As assinaturas renovam automaticamente até você cancelar nos ajustes do seu Apple ID. Pagamentos e reembolsos são tratados pela Apple conforme os termos dela."],
+            ["Créditos e assinaturas", "Cada foto tem um preço em créditos que você pode perguntar à Capa antes de começar; só são cobradas as fotos entregues. Créditos de boas-vindas expiram em 30 dias, os da assinatura na renovação seguinte, e os pacotes de créditos nunca expiram. Créditos não têm valor em dinheiro e não podem ser transferidos. As assinaturas renovam automaticamente até você cancelar nos ajustes do seu Apple ID. Pagamentos e reembolsos são tratados pela Apple conforme os termos dela."],
             ["Mudanças no serviço", "A Capa está em beta e pode mudar, ser pausada ou encerrada. Vamos tentar avisar mudanças importantes no app."],
             ["Responsabilidade", "A Capa é oferecida “no estado em que se encontra”. Na medida permitida por lei, a Sablers não responde por danos indiretos decorrentes do uso do serviço. Nada aqui limita seus direitos previstos no Código de Defesa do Consumidor."],
             ["Contato", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],

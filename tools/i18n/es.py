@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Conviene saber", "Créditos claros y cuidado con tus fotos"],
         "fact_items": [
-            ["Pagas por foto", "Una foto suele costar 10 créditos y ves el precio antes de empezar. Si una foto falla, no se cobra. Al registrarte te regalamos 60 créditos."],
+            ["Pagas por foto", "Una foto suele costar 10 créditos y puedes preguntarle el precio a Capa antes de empezar. Si una foto falla, no se cobra. Al registrarte te regalamos 60 créditos."],
             ["Primero charla, luego regístrate", "Habla con Capa como invitado. Inicia sesión con Apple o Google cuando quieras crear fotos."],
             ["Las fotos se borran solas", "Las fotos que subes se borran de nuestro servidor a los 7 días, y los resultados a los 30. {privacy}"],
         ],
@@ -49,7 +49,7 @@ C = {
         "beta": ["Únete a la beta", "Capa está en beta en TestFlight. Escríbenos con el correo del Apple ID que usas en TestFlight y te enviaremos una invitación."],
         "faq_h": "Preguntas frecuentes",
         "faq": [
-            ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Capa te muestra el precio antes de empezar y solo cobra las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
+            ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Puedes preguntarle el precio a Capa antes de empezar. Solo se cobran las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
             ["¿Hay créditos gratis?", "Sí. Al registrarte recibes 60 créditos. Los créditos de bienvenida caducan a los 30 días."],
             ["¿Necesito una cuenta?", "Puedes chatear como invitado. Para crear fotos, inicia sesión con Apple o Google; así tus créditos, compras y fotos no se pierden si cambias de móvil."],
             ["¿Me aceptarán la foto de carnet?", "Capa sigue las normas de tamaño y fondo del documento que elijas, pero la decisión final siempre es del organismo que lo expide. Revisa los requisitos oficiales antes de presentarla."],
@@ -104,7 +104,7 @@ C = {
             ["Tus fotos", "Los derechos sobre las fotos que envías y los resultados que creas son tuyos. Solo nos permites tratarlos para prestarte el servicio. Sube únicamente fotos que tengas derecho a usar, y nunca fotos de otras personas sin su consentimiento."],
             ["Uso aceptable", "<ul><li>Nada de contenido ilegal, sexual, de odio o acoso, ni nada que perjudique a menores.</li><li>Nada de suplantar a otras personas, falsificar documentos de identidad ni intentar engañar a las autoridades.</li><li>Nada de intentar romper, sobrecargar o aplicar ingeniería inversa al servicio.</li></ul><p>Podemos rechazar peticiones o suspender cuentas que incumplan estas normas.</p>"],
             ["Resultados de la IA", "Los resultados los genera una IA y pueden contener errores. Las fotos de carnet y pasaporte siguen las normas del documento que elijas, pero es el organismo emisor quien decide si las acepta. Revisa los resultados antes de usarlos."],
-            ["Créditos y suscripciones", "Cada foto tiene un precio en créditos que Capa te muestra antes de empezar; solo se cobran las fotos entregadas. Los créditos de bienvenida caducan a los 30 días, los de suscripción en la siguiente renovación y los packs de créditos no caducan. Los créditos no tienen valor monetario y no se pueden transferir. Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu Apple ID. Los pagos y reembolsos los gestiona Apple según sus condiciones."],
+            ["Créditos y suscripciones", "Cada foto tiene un precio en créditos que puedes preguntarle a Capa antes de empezar; solo se cobran las fotos entregadas. Los créditos de bienvenida caducan a los 30 días, los de suscripción en la siguiente renovación y los packs de créditos no caducan. Los créditos no tienen valor monetario y no se pueden transferir. Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu Apple ID. Los pagos y reembolsos los gestiona Apple según sus condiciones."],
             ["Cambios en el servicio", "Capa está en beta y puede cambiar, pausarse o terminar. Intentaremos avisar en la app de los cambios importantes."],
             ["Responsabilidad", "Capa se ofrece «tal cual». En la medida en que la ley lo permita, Sablers no responde de daños indirectos derivados del uso del servicio. Nada de lo aquí dispuesto limita tus derechos como consumidor."],
             ["Contacto", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],

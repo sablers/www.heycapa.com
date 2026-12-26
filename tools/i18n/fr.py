@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Bon à savoir", "Des crédits simples, vos photos protégées"],
         "fact_items": [
-            ["Vous payez à la photo", "Une photo coûte en général 10 crédits, et le prix s’affiche avant de commencer. Une photo ratée ne coûte rien. À l’inscription, 60 crédits vous sont offerts."],
+            ["Vous payez à la photo", "Une photo coûte en général 10 crédits, et vous pouvez demander le prix à Capa avant de commencer. Une photo ratée ne coûte rien. À l’inscription, 60 crédits vous sont offerts."],
             ["Discutez d’abord, inscrivez-vous ensuite", "Discutez avec Capa en invité. Connectez-vous avec Apple ou Google au moment de créer vos photos."],
             ["Vos photos sont supprimées automatiquement", "Les photos envoyées quittent notre serveur au bout de 7 jours, les résultats au bout de 30 jours. {privacy}"],
         ],
@@ -49,7 +49,7 @@ C = {
         "beta": ["Rejoindre la bêta", "Capa est en bêta sur TestFlight. Envoyez-nous l’adresse e-mail de l’identifiant Apple que vous utilisez sur TestFlight, et nous vous enverrons une invitation."],
         "faq_h": "Questions fréquentes",
         "faq": [
-            ["Comment fonctionnent les crédits ?", "Chaque photo coûte des crédits : 10 en général, 5 pour un agrandissement. Capa affiche le prix avant de commencer et ne facture que les photos livrées : une photo ratée ne coûte rien. Les abonnements ajoutent des crédits chaque mois, et les packs de crédits n’expirent jamais."],
+            ["Comment fonctionnent les crédits ?", "Chaque photo coûte des crédits : 10 en général, 5 pour un agrandissement. Vous pouvez demander le prix à Capa avant de commencer. Capa ne facture que les photos livrées : une photo ratée ne coûte rien. Les abonnements ajoutent des crédits chaque mois, et les packs de crédits n’expirent jamais."],
             ["Y a-t-il des crédits gratuits ?", "Oui. À l’inscription, vous recevez 60 crédits. Les crédits de bienvenue expirent au bout de 30 jours."],
             ["Faut-il un compte ?", "Vous pouvez discuter en invité. Pour créer des photos, connectez-vous avec Apple ou Google : vos crédits, vos achats et vos photos vous suivent si vous changez de téléphone."],
             ["Ma photo d’identité sera-t-elle acceptée ?", "Capa respecte les règles de format et de fond du document choisi, mais c’est toujours l’administration qui a le dernier mot. Vérifiez les exigences officielles avant de la déposer."],
@@ -104,7 +104,7 @@ C = {
             ["Vos photos", "Vous conservez les droits sur les photos envoyées et sur les résultats créés. Vous nous autorisez à les traiter uniquement pour fournir le service. N’envoyez que des photos que vous avez le droit d’utiliser, et jamais de photos d’autres personnes sans leur consentement."],
             ["Utilisation acceptable", "<ul><li>Aucun contenu illégal, sexuel, haineux ou de harcèlement, ni rien qui porte atteinte aux mineurs.</li><li>Aucune usurpation d’identité, aucun faux document d’identité ni tentative de tromper l’administration.</li><li>Aucune tentative de casser, surcharger ou rétro-concevoir le service.</li></ul><p>Nous pouvons refuser des demandes ou suspendre les comptes qui enfreignent ces règles.</p>"],
             ["Résultats de l’IA", "Les résultats sont générés par une IA et peuvent comporter des erreurs. Les photos d’identité et de passeport suivent les règles du document choisi, mais c’est l’administration qui décide de les accepter. Vérifiez les résultats avant de les utiliser."],
-            ["Crédits et abonnements", "Chaque photo a un prix en crédits que Capa affiche avant de commencer ; seules les photos livrées sont décomptées. Les crédits de bienvenue expirent au bout de 30 jours, ceux de l’abonnement au renouvellement suivant, et les packs de crédits n’expirent jamais. Les crédits n’ont aucune valeur monétaire et ne sont pas transférables. Les abonnements se renouvellent automatiquement jusqu’à leur résiliation dans les réglages de votre identifiant Apple. Les paiements et remboursements sont gérés par Apple selon ses conditions."],
+            ["Crédits et abonnements", "Chaque photo a un prix en crédits que vous pouvez demander à Capa avant de commencer ; seules les photos livrées sont décomptées. Les crédits de bienvenue expirent au bout de 30 jours, ceux de l’abonnement au renouvellement suivant, et les packs de crédits n’expirent jamais. Les crédits n’ont aucune valeur monétaire et ne sont pas transférables. Les abonnements se renouvellent automatiquement jusqu’à leur résiliation dans les réglages de votre identifiant Apple. Les paiements et remboursements sont gérés par Apple selon ses conditions."],
             ["Évolution du service", "Capa est en bêta et peut évoluer, être suspendue ou s’arrêter. Nous nous efforcerons d’annoncer les changements importants dans l’app."],
             ["Responsabilité", "Capa est fournie « en l’état ». Dans les limites permises par la loi, Sablers n’est pas responsable des dommages indirects liés à l’utilisation du service. Rien dans ces conditions ne limite vos droits de consommateur."],
             ["Contact", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],

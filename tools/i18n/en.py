@@ -33,7 +33,7 @@ C = {
         ],
         "facts": ["Good to know", "Fair credits, careful with your photos"],
         "fact_items": [
-            ["Pay per photo", "A photo is usually 10 credits, and the price shows before you start. Failed photos are free. Sign up and get 60 credits to try it."],
+            ["Pay per photo", "A photo is usually 10 credits, and you can ask Capa the price before you start. Failed photos are free. Sign up and get 60 credits to try it."],
             ["Chat first, sign in later", "Chat with Capa as a guest. Sign in with Apple or Google when you are ready to make photos."],
             ["Photos are deleted on a timer", "Uploads leave our server after 7 days and results after 30 days. {privacy}"],
         ],
@@ -49,7 +49,7 @@ C = {
         "beta": ["Join the beta", "Capa is in TestFlight beta. Email us the Apple ID address you use for TestFlight and we will send you an invite."],
         "faq_h": "Questions",
         "faq": [
-            ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Capa shows the price before it starts and only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],
+            ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Ask Capa for the price before you start. It only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],
             ["Do I get free credits?", "Yes. When you sign up you get 60 credits. Welcome credits expire after 30 days."],
             ["Do I need an account?", "You can chat as a guest. To make photos, sign in with Apple or Google so your credits, purchases and photos stay safe if you change phones."],
             ["Will my ID photo be accepted?", "Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit."],
@@ -105,7 +105,7 @@ C = {
             ["Your photos", "You keep the rights to the photos you send and the results you create. You let us process them only to provide the service. Upload only photos you have the right to use, and never photos of other people without their consent."],
             ["Acceptable use", "<ul><li>No illegal, sexual, hateful or harassing content, and nothing that harms minors.</li><li>No impersonation, fake identity documents or attempts to mislead officials.</li><li>No attempts to break, overload or reverse-engineer the service.</li></ul><p>We may refuse requests or suspend accounts that break these rules.</p>"],
             ["AI results", "Results are made by AI and can contain mistakes. ID and passport photos follow the rules for the document you choose, but the issuing office decides whether to accept them. Check results before you use them."],
-            ["Credits and subscriptions", "Each photo has a credit price that Capa shows before it starts; you are charged only for photos delivered. Welcome credits expire after 30 days, subscription credits at the next renewal, and credit packs never expire. Credits have no cash value and cannot be transferred. Subscriptions renew automatically until you cancel them in your Apple ID settings. Payments and refunds are handled by Apple under its terms."],
+            ["Credits and subscriptions", "Each photo has a credit price, which you can ask Capa for before you start; you are charged only for photos delivered. Welcome credits expire after 30 days, subscription credits at the next renewal, and credit packs never expire. Credits have no cash value and cannot be transferred. Subscriptions renew automatically until you cancel them in your Apple ID settings. Payments and refunds are handled by Apple under its terms."],
             ["Changes to the service", "Capa is in beta and may change, pause or end. We will try to announce major changes in the app."],
             ["Liability", "Capa is provided “as is”. To the extent the law allows, Sablers is not liable for indirect or consequential losses from using the service. Nothing in these terms limits your rights under consumer law."],
             ["Contact", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],
