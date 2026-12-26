@@ -6,7 +6,8 @@ C = {
     "lang_label": "Sprache",
     "footer": "© 2026 Sablers. Capa ist eine App von Sablers.",
     "updated": "Stand",
-    "date": "26. Dezember 2026",
+    "privacy_date": "26. Dezember 2026",
+    "terms_date": "21. Dezember 2026",
     "home": {
         "title": "Capa: KI-Fotostudio · Passbilder, Profilfotos und Tierporträts im Chat",
         "desc": "Capa ist eine schwarze Robbe mit Kamera. Sag ihr, was du brauchst, und sie macht aus deinen eigenen Fotos Pass- und Bewerbungsbilder, Profilfotos und Porträts deines Haustiers.",
