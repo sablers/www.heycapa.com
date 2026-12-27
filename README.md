@@ -22,3 +22,9 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - IndexNow: after each deploy the workflow sends every sitemap URL to api.indexnow.org (Bing, Naver, Yandex, Seznam). The key file is `site/<INDEXNOW_KEY>.txt`.
 - Local preview: `cd site && python3 -m http.server 8000`.
 - Contact: support@sablers.com (support), dev@sablers.com (development).
+
+
+## Optional website analytics
+
+- GA4 is restricted to the nine public language home pages only. The local checkbox starts off every page visit; there is no Google tag or network request before opting in. Query/fragment URLs, app routes and invitation/child/video/authentication pages remain excluded. Unchecking disables the tag and reloads; no account ID, ads, enhanced conversions or referring page is included. Existing error-only instrumentation is unchanged.
+- Configure the verified public Web stream Measurement ID in `site/assets/marketing-analytics.js` only after its property is confirmed for this exact site. A null ID is intentionally inactive. Before publication, disable GA4 Enhanced Measurement in the stream, Google signals and user-provided data, ads personalization and connected advertising destinations. No other analytics vendors are introduced. Test with a synthetic tag ID and networkless fixture, not live tracking events. See [Google consent](https://developers.google.com/tag-platform/security/guides/consent), [privacy](https://developers.google.com/tag-platform/security/guides/privacy), [manual pageviews](https://developers.google.com/analytics/devguides/collection/ga4/views).

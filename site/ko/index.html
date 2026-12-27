@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -159,6 +160,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. 카파는 Sablers가 만듭니다.</span>
+    <label data-marketing-analytics hidden><input type="checkbox" autocomplete="off"> 선택: Google 웹 이용 통계 허용 (광고 없음)</label>
     <nav><a href="/ko/">소개</a> <a href="/ko/support/">지원</a> <a href="/ko/privacy/">개인정보</a> <a href="/ko/terms/">약관</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
@@ -167,5 +169,6 @@ document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEv
 document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
 </script>
+<script defer src="/assets/marketing-analytics.js"></script>
 </body>
 </html>

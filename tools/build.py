@@ -192,6 +192,9 @@ def errors_script():
     return ERRORS % (json.dumps(POSTHOG_KEY), json.dumps(POSTHOG_HOST), json.dumps(assets)) + "\n"
 
 
+MARKETING_ANALYTICS_LABELS = {'en': 'Optional: Allow Google website analytics (no advertising)', 'ko': '선택: Google 웹 이용 통계 허용 (광고 없음)', 'ja': '任意：Google のウェブサイト分析を許可（広告なし）', 'zh_hans': '可选：允许 Google 网站分析（无广告）', 'zh_hant': '選用：允許 Google 網站分析（不含廣告）', 'es': 'Opcional: permitir las estadísticas web de Google (sin publicidad)', 'fr': 'Facultatif : autoriser la mesure d’audience Google (sans publicité)', 'de': 'Optional: Google-Webanalyse erlauben (keine Werbung)', 'pt_br': 'Opcional: permitir a análise do site pelo Google (sem anúncios)'}
+
+
 def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None, og_alt=None):
     c = C[mod]
     og = og or f"og/{prefix or 'en'}.png"
@@ -223,10 +226,14 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None
     detect = DETECT % json.dumps([p for _, _, p, _ in LANGS if p]) if mod == "en" and slug != "404" else ""
     head_links = "" if slug == "404" else f'<link rel="canonical" href="{url}">\n{alternates}\n'
     robots_tag = f'<meta name="robots" content="{robots}">\n' if robots else ""
+    analytics_label = (f'<label data-marketing-analytics hidden><input type="checkbox" autocomplete="off"> {esc(MARKETING_ANALYTICS_LABELS[mod])}</label>' if slug == "" else "")
+    analytics_label = ("\n    " + analytics_label) if analytics_label else ""
+    analytics_head = ('<meta name="referrer" content="no-referrer">\n' if slug == "" else "")
+    analytics_script = ('<script defer src="/assets/marketing-analytics.js"></script>\n' if slug == "" else "")
     return f"""<!doctype html>
 <html lang="{tag}">
 <head>
-<meta charset="utf-8">
+{analytics_head}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {detect}
 <title>{esc(title)}</title>
@@ -274,7 +281,7 @@ def page(mod, tag, prefix, locale, slug, title, desc, body, robots=None, og=None
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>{c['footer']}</span>
+    <span>{c['footer']}</span>{analytics_label}
     <nav>{footer_links} <a href="mailto:{EMAIL}">{EMAIL}</a></nav>
   </div>
 </footer>
@@ -283,7 +290,7 @@ document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){{a.addE
 document.addEventListener('click',function(e){{var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false}});
 document.addEventListener('keydown',function(e){{var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){{d.open=false;d.querySelector('summary').focus()}}}});
 </script>
-</body>
+{analytics_script}</body>
 </html>
 """
 

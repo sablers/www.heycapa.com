@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -159,6 +160,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa ist eine App von Sablers.</span>
+    <label data-marketing-analytics hidden><input type="checkbox" autocomplete="off"> Optional: Google-Webanalyse erlauben (keine Werbung)</label>
     <nav><a href="/de/">Über Capa</a> <a href="/de/support/">Hilfe</a> <a href="/de/privacy/">Datenschutz</a> <a href="/de/terms/">Bedingungen</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
@@ -167,5 +169,6 @@ document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEv
 document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
 </script>
+<script defer src="/assets/marketing-analytics.js"></script>
 </body>
 </html>
