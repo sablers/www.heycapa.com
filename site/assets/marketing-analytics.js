@@ -1,7 +1,7 @@
 /* Public marketing page analytics only. No network until an explicit opt-in. */
 (() => {
   'use strict';
-  const measurementId = null; // Set only to the verified public web-stream ID.
+  const measurementId = 'G-ZCKF8JLR8J'; // Capa public Web stream, www.heycapa.com.
   const paths = ["/", "/ko/", "/ja/", "/zh-hans/", "/zh-hant/", "/es/", "/fr/", "/de/", "/pt-br/"];
   const origin = "https://www.heycapa.com";
   const form = document.querySelector('[data-marketing-analytics]');
