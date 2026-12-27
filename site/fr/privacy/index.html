@@ -25,21 +25,27 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script>
 (function(){try{
-var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var w=window,ready=null,queue=[],loading=false;
 var scrub=function(t,max){t=String(t||'')
 .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[email]')
 .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,'[id]')
 .replace(/\?[^\s#"']*=[^\s#"']*/g,'?[query]')
 .replace(/\+?\d[\d -]{8,}\d/g,'[number]');return t.length>max?t.slice(0,max)+'…':t;};
+var load=function(){if(loading)return;loading=true;
+var p=w.posthog=[];p._i=[];p.__SV=1;
 p._i.push(["phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL",{api_host:"https://us.i.posthog.com",persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
-disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:false,
+loaded:function(h){ready=h;queue.splice(0).forEach(function(x){h.captureException(x);});},
 before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
 ['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
-(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(x.mechanism)x.mechanism.handled=false;if(typeof x.value==='string')x.value=scrub(x.value,300);
 ((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
 q.site='heycapa.com';return e;}},'posthog']);
 var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);
+s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);};
+var report=function(x){if(!x)return;if(ready){ready.captureException(x);return;}if(queue.length<10)queue.push(x);load();};
+w.addEventListener('error',function(e){report(e.error);});
+w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 }catch(e){}})();
 </script>
 <meta property="og:type" content="website">
@@ -115,6 +121,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
           <tr><td>Ce que vous envoyez via Contact et avis : le sujet, votre texte, des captures, la version de l'app et l'appareil, un e-mail pour la réponse et, si vous le choisissez, les messages récents du chat</td><td>Vous répondre, corriger les problèmes et, après vérification, vous dédommager en crédits</td><td>Jusqu'à la suppression de votre compte (ou plus tôt sur demande)</td></tr>
           <tr><td>Votre utilisation de l’app : écrans ouverts, actions comme créer une photo ou effectuer un achat, version de l’app, modèle de l’appareil, système, langue, pays et position approximative (au niveau de la ville, estimée à partir de votre adresse IP), ce que vous avez acheté et son prix, ainsi que les rapports d’erreur et de plantage (sans photos ni textes)</td><td>Comprendre ce qui fonctionne ou bloque dans l’app et l’améliorer</td><td>Jusqu’à 2 ans</td></tr>
           <tr><td>Enregistrements d’écran de vos sessions dans l’app, photos masquées</td><td>Repérer et corriger les écrans déroutants et les bugs</td><td>30 jours</td></tr>
+          <tr><td>Erreurs sur ce site web : adresse de la page (sans les codes), navigateur, système, langue, taille d’écran, position approximative (au niveau de la ville, estimée à partir de votre adresse IP) et détails techniques de l’erreur</td><td>Repérer et corriger les pages défaillantes</td><td>Jusqu’à 2 ans</td></tr>
         </tbody>
       </table></div>
       <p>Vous pouvez discuter et créer des photos sans vous connecter. La connexion avec Apple ou Google est facultative. Si vous choisissez de masquer votre adresse avec « Se connecter avec Apple », nous ne recevons qu’une adresse de relais privée. Nous supprimons la localisation et les autres métadonnées EXIF des photos lors de l’envoi. Nous n’utilisons aucun traceur publicitaire et ne vendons pas vos données. Avant le premier traitement de vos photos par l’IA, l’app vous demande votre consentement. Nous n’extrayons ni ne conservons de caractéristiques faciales (données biométriques) à partir de vos photos et ne les utilisons pas pour la reconnaissance faciale ou l’identification.</p>
@@ -124,6 +131,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p>Pour créer les images et comprendre vos messages, les photos et textes envoyés sont traités par des prestataires d’IA agissant pour notre compte en tant que sous-traitants, actuellement OpenAI, Anthropic (Claude, pour les messages du chat), Google (Gemini), Topaz Labs, Let's Enhance (Claid.ai) et Recraft (Recraft, Inc., pour les logos et icônes ; ne reçoit que la description écrite, jamais vos photos), situés aux États-Unis, ainsi que BytePlus (Seedream, BytePlus Pte. Ltd., Singapour ; traitement en Malaisie, en Indonésie et dans l’UE) ; chaque demande n’est envoyée qu’au prestataire chargé de ce type de photo. Ils ne les traitent que pour nous renvoyer un résultat et, selon leurs conditions d’API, ne les utilisent pas par défaut pour entraîner leurs modèles. Ces transferts hors de l’UE sont encadrés par des garanties appropriées, comme les clauses contractuelles types de la Commission européenne.</p>
       <h2>Mesure d’audience et enregistrements de session</h2>
       <p>Pour améliorer Capa, nous utilisons les outils d’analyse de PostHog (PostHog, Inc., États-Unis) et de Google Analytics for Firebase (Google LLC, États-Unis). Les événements sont rattachés à un identifiant codé dérivé de votre compte, et non à votre nom ou à votre adresse e-mail, et nous ne conservons pas votre adresse IP. Les enregistrements de session montrent les écrans de l’app que vous utilisez, y compris le texte que vous saisissez ; les photos et les champs de mot de passe sont toujours masqués. Les enregistrements sont conservés 30 jours. Les rapports d’erreur et de plantage contiennent le type d’appareil, le système, la version de l’app et des détails techniques sur l’erreur, jamais vos photos ni vos messages. Nous n’utilisons pas ces données à des fins publicitaires et ne les partageons pas avec des régies publicitaires. Pour faire supprimer les données d’analyse vous concernant, écrivez à <a href="mailto:support@sablers.com">support@sablers.com</a>.</p>
+      <h2>Ce site web</h2>
+      <p>www.heycapa.com n’utilise ni cookies, ni publicité, ni mesure d’audience. Uniquement lorsqu’une page rencontre une erreur, votre navigateur envoie un rapport d’erreur à PostHog (PostHog, Inc., États-Unis), qui le traite pour notre compte. Ce rapport porte un identifiant aléatoire créé pour cet affichage de la page, et non votre nom, votre adresse e-mail ou votre compte, et nous ne conservons pas votre adresse IP. Si vous choisissez une langue dans le menu, ce choix est enregistré uniquement dans votre navigateur. Le site est hébergé sur GitHub Pages (GitHub, Inc., États-Unis), qui enregistre les adresses IP des visiteurs pour des raisons de sécurité.</p>
       <h2>Notifications de nouveautés et d’offres</h2>
       <p>Nous vous envoyons des notifications sur les nouveautés et les offres uniquement si vous y consentez. L’option est désactivée par défaut et ne s’active que si vous l’activez dans la carte de consentement à l’IA ou dans Profil → Notifications. Nous les envoyons uniquement en journée, à votre heure locale (jamais entre 21 h et 8 h), et vous pouvez les désactiver à tout moment dans Profil → Notifications. Quand vous acceptez ou retirez votre consentement, l’app vous indique votre choix et sa date. Nous conservons une trace de votre choix (quoi, quand, où) comme preuve du consentement jusqu’à la suppression de votre compte. Les notifications de photo prête ne dépendent pas de ce choix.</p>
       <h2>Contact et avis</h2>

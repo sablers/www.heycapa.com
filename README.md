@@ -20,5 +20,6 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - Search: JSON-LD (Organization, WebSite, MobileApplication on home; FAQPage on support), sitemap with hreflang and lastmod, `robots.txt` that names AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, …) as welcome, and `/llms.txt` built from the English copy.
 - Search engine ownership: Google Search Console uses a DNS TXT record on heycapa.com (Technitium). Naver and Bing tags go in `VERIFY` in `tools/build.py`. The Naver tag is written into every page; Bing stays on the English home page.
 - IndexNow: after each deploy the workflow sends every sitemap URL to api.indexnow.org (Bing, Naver, Yandex, Seznam). The key file is `site/<INDEXNOW_KEY>.txt`.
+- Errors: `errors_script()` in `tools/build.py` loads PostHog only after a page hits a JavaScript error and sends that error alone (no page views, cookies or storage). The privacy policy's "This website" section and its table row describe exactly this; change them together.
 - Local preview: `cd site && python3 -m http.server 8000`.
 - Contact: support@sablers.com (support), dev@sablers.com (development).

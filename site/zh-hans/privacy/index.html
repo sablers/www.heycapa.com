@@ -25,21 +25,27 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script>
 (function(){try{
-var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var w=window,ready=null,queue=[],loading=false;
 var scrub=function(t,max){t=String(t||'')
 .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[email]')
 .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,'[id]')
 .replace(/\?[^\s#"']*=[^\s#"']*/g,'?[query]')
 .replace(/\+?\d[\d -]{8,}\d/g,'[number]');return t.length>max?t.slice(0,max)+'…':t;};
+var load=function(){if(loading)return;loading=true;
+var p=w.posthog=[];p._i=[];p.__SV=1;
 p._i.push(["phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL",{api_host:"https://us.i.posthog.com",persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
-disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:false,
+loaded:function(h){ready=h;queue.splice(0).forEach(function(x){h.captureException(x);});},
 before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
 ['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
-(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(x.mechanism)x.mechanism.handled=false;if(typeof x.value==='string')x.value=scrub(x.value,300);
 ((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
 q.site='heycapa.com';return e;}},'posthog']);
 var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);
+s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);};
+var report=function(x){if(!x)return;if(ready){ready.captureException(x);return;}if(queue.length<10)queue.push(x);load();};
+w.addEventListener('error',function(e){report(e.error);});
+w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 }catch(e){}})();
 </script>
 <meta property="og:type" content="website">
@@ -115,6 +121,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
           <tr><td>通过“联系与反馈”发送的内容：类别、文字、截图、App 版本和设备、接收回复的邮箱，以及你选择附上的最近聊天</td><td>回复你、排查问题，并在核实后以点数补偿</td><td>直至注销账号（如你要求，会立即删除）</td></tr>
           <tr><td>App 使用情况：打开的页面、生成照片或购买等操作、App 版本、设备型号、系统、语言、国家/地区和大致位置（根据 IP 地址推测的城市级别）、购买的商品和金额，以及错误和崩溃报告（不含照片或文字）</td><td>了解 App 哪里好用、哪里出问题，并加以改进</td><td>最长 2 年</td></tr>
           <tr><td>App 使用画面录屏（照片已遮挡）</td><td>找出并修复令人困惑的页面和错误</td><td>30 天</td></tr>
+          <tr><td>本网站的错误：页面地址（不含代码）、浏览器、系统、语言、屏幕尺寸、大致位置（根据 IP 地址推测的城市级别）以及错误的技术信息</td><td>找出并修复出错的页面</td><td>最长 2 年</td></tr>
         </tbody>
       </table></div>
       <p>不登录也可以聊天和制作照片，用 Apple 或 Google 登录是可选的。使用“通过 Apple 登录”并选择隐藏邮箱时，我们只会收到 Apple 生成的中转地址。上传照片时，我们会删除位置等 EXIF 元数据。我们不使用广告追踪，也不出售你的个人信息。 在首次用 AI 处理你的照片之前，App 会征得你的同意。我们不会从照片中提取或保存面部特征（生物识别信息），也不会将其用于人脸识别或身份验证。</p>
@@ -124,6 +131,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p>为了生成图像和理解你的消息，你发送的照片和文字会由代表我们工作的 AI 服务商处理，目前为 OpenAI、Anthropic（Claude，用于聊天消息）、Google（Gemini）、Topaz Labs、Let's Enhance（Claid.ai）和 Recraft（Recraft, Inc.，用于生成标志和图标，只接收文字描述，不接收你的照片）（均位于美国），以及 BytePlus（Seedream，BytePlus Pte. Ltd.，新加坡；处理地为马来西亚、印度尼西亚和欧盟）；每个请求只会发送给负责该类照片的服务商。服务商只为向我们返回结果而处理数据，根据其 API 条款，默认不会用于训练模型。使用照片生成功能即表示你同意这项跨境传输。</p>
       <h2>使用分析与录屏</h2>
       <p>为改进卡帕，我们使用 PostHog（PostHog, Inc.，美国）和 Google Analytics for Firebase（Google LLC，美国）的分析工具。使用记录关联的是由你的账号生成的编码 ID，而不是你的姓名或邮箱，我们也不保存你的 IP 地址。录屏会记录你在 App 中看到的画面和输入的文字，但照片和密码栏始终会被遮挡，录屏保存 30 天。错误和崩溃报告只包含设备类型、系统、App 版本和错误的技术信息，绝不包含你的照片或消息。我们不会将这些数据用于广告，也不会提供给广告网络。如需删除与你相关的分析记录，请发邮件至 <a href="mailto:support@sablers.com">support@sablers.com</a>。</p>
+      <h2>关于本网站</h2>
+      <p>www.heycapa.com 不使用 Cookie、广告或访问分析工具。只有页面出错时，你的浏览器才会向为我们处理数据的 PostHog（PostHog, Inc.，美国）发送错误报告。报告带有仅用于该次页面浏览的随机 ID，不关联你的姓名、邮箱或账号，我们也不保存你的 IP 地址。你在菜单中选择的语言只保存在你的浏览器里。本网站托管在 GitHub Pages（GitHub, Inc.，美国），GitHub 会出于安全目的记录访客的 IP 地址。</p>
       <h2>新功能与优惠通知</h2>
       <p>只有在你同意后，我们才会推送新功能和优惠消息。该选项默认关闭，只有你在 AI 同意卡片或「个人资料 → 通知」中打开时才会接收。我们只在你当地白天发送（晚上 9 点到早上 8 点不发送），你可以随时在「个人资料 → 通知」中关闭。同意或撤回后，App 会告诉你所选内容和时间。我们会保留你的选择记录（内容、时间、途径）作为同意证明，直到你删除账号。照片完成通知不受此设置影响。</p>
       <h2>联系与反馈</h2>
