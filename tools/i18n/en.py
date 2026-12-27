@@ -10,11 +10,11 @@ C = {
     "home": {
         "title": "Capa: AI Photo Studio · ID, profile and pet photos by chat",
         "desc": "Capa is a black seal with a camera. Tell it what you need and it makes ID and passport photos, profile headshots and pet portraits from your own photos.",
-        "eyebrow": "Capa: AI Photo Studio · for iPhone",
+        "eyebrow": "Capa: AI Photo Studio · for iPhone and Android",
         "h1": "Just tell Capa<br>what photo you need",
         "lead": "Capa is a little black seal with a camera. Chat with it, send a photo or two, and it makes ID and passport photos, profile headshots and pet portraits for you.",
-        "cta": ["Join the beta", "What it makes"],
-        "note": "Now in TestFlight beta. Coming to the App Store soon.",
+        "cta": ["Get Capa", "What it makes"],
+        "note": "On Google Play now. iPhone is in TestFlight beta and coming to the App Store soon.",
         "alts": ["Chat with Capa: choose a profile photo, upscale, art style or pet photo", "Two finished passport photos with download buttons"],
         "what": ["What Capa makes", "One conversation, every kind of photo", "No menus to learn. Say it the way you would to a photographer."],
         "kinds": [
@@ -46,7 +46,7 @@ C = {
         "meta": "We usually reply within two business days.",
         "email": "Email",
         "email_note": "Please include your phone model, its iOS or Android version and the app version (bottom of the Profile tab). If a photo came out wrong, tell us what you asked for.",
-        "beta": ["Join the beta", "Capa is in TestFlight beta. Email us the Apple ID address you use for TestFlight and we will send you an invite."],
+        "beta": ["Join the iPhone beta", "Capa for iPhone is in TestFlight beta. Email us the Apple ID address you use for TestFlight and we will send you an invite."],
         "faq_h": "Questions",
         "faq": [
             ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Ask Capa for the price before you start. It only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],

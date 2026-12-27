@@ -103,15 +103,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">获取卡帕</h1>
       <p class="lead">聊聊天就能做头像、证件照和宠物照的 AI 照相馆。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/zh-hans/support/">了解测试版</a>
+        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">在 Google Play 获取</a>
+        <a class="btn btn-ghost" href="/zh-hans/support/#beta">了解测试版</a>
       </div>
       <p class="note">卡帕即将登陆 App Store，现在可以先试用测试版。</p>
-      <p class="note">安卓版卡帕也即将推出。</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = false;
+    var storeLive = false, playLive = true;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";

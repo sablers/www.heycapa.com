@@ -10,11 +10,11 @@ C = {
     "home": {
         "title": "卡帕：AI 照相館 · 聊一聊，證件照、大頭照、寵物照都搞定",
         "desc": "卡帕是一隻拿著相機的小黑海豹。說出你的需求，它就用你自己的照片做出證件照、護照照片、形象照和寵物寫真。",
-        "eyebrow": "Capa: AI Photo Studio · iPhone App",
+        "eyebrow": "Capa: AI Photo Studio · iPhone 與 Android App",
         "h1": "想要什麼照片，<br>跟卡帕說就好",
         "lead": "卡帕是一隻拿著相機的小黑海豹。跟牠聊幾句、傳一兩張照片，就能拿到證件照、護照照片、形象照和寵物寫真。",
-        "cta": ["加入 Beta 測試", "看看能拍什麼"],
-        "note": "目前正在 TestFlight 進行 Beta 測試，即將在 App Store 上架。",
+        "cta": ["取得卡帕", "看看能拍什麼"],
+        "note": "現已在 Google Play 上架。iPhone 版正在 TestFlight 進行 Beta 測試，即將在 App Store 上架。",
         "alts": ["與卡帕的聊天畫面：選擇形象照、高畫質放大、藝術風格或寵物照", "兩張完成的護照照片與下載按鈕"],
         "what": ["卡帕會拍什麼", "一段對話，各種照片一次搞定", "不用研究選單，像跟攝影師說話一樣講出來就好。"],
         "kinds": [
@@ -46,7 +46,7 @@ C = {
         "meta": "我們通常會在兩個工作天內回覆。",
         "email": "電子郵件",
         "email_note": "請附上你的手機型號、iOS 或 Android 版本和 App 版本（在「個人檔案」分頁最下方）。如果照片效果不對，也請告訴我們你當時的要求。",
-        "beta": ["加入 Beta 測試", "卡帕正在 TestFlight 進行 Beta 測試。把你在 TestFlight 使用的 Apple ID 電子郵件寄給我們，我們就會寄送邀請。"],
+        "beta": ["加入 iPhone Beta 測試", "iPhone 版卡帕正在 TestFlight 進行 Beta 測試。把你在 TestFlight 使用的 Apple ID 電子郵件寄給我們，我們就會寄送邀請。"],
         "faq_h": "常見問題",
         "faq": [
             ["點數怎麼計算？", "每張照片通常 10 點，高畫質放大 5 點。開拍前可以問卡帕價格，只依實際交付的照片扣點，失敗不收費。訂閱方案每月補充點數，點數包永不過期。"],

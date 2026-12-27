@@ -103,15 +103,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">Capa holen</h1>
       <p class="lead">Das KI-Fotostudio, mit dem du einfach chattest: Profil-, Pass- und Haustierfotos.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/de/support/">Zur Beta</a>
+        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">Jetzt bei Google Play</a>
+        <a class="btn btn-ghost" href="/de/support/#beta">Zur Beta</a>
       </div>
       <p class="note">Capa kommt bald in den App Store. Die Beta kannst du schon jetzt testen.</p>
-      <p class="note">Capa für Android kommt bald.</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = false;
+    var storeLive = false, playLive = true;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";

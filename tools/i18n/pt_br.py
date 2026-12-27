@@ -10,11 +10,11 @@ C = {
     "home": {
         "title": "Capa: estúdio de fotos com IA · Fotos 3x4, de perfil e de pet é só pedir",
         "desc": "A Capa é uma foca preta com uma câmera. Diga do que você precisa e, a partir das suas próprias fotos, ela faz fotos 3x4 e de passaporte, fotos de perfil e retratos do seu pet.",
-        "eyebrow": "Capa: AI Photo Studio · para iPhone",
+        "eyebrow": "Capa: AI Photo Studio · para iPhone e Android",
         "h1": "É só dizer à Capa<br>que foto você precisa",
         "lead": "A Capa é uma focazinha preta com uma câmera. Converse com ela, mande uma ou duas fotos e ela prepara fotos 3x4 e de passaporte, fotos de perfil e retratos do seu pet.",
-        "cta": ["Participar do beta", "O que ela faz"],
-        "note": "Em beta no TestFlight. Em breve na App Store.",
+        "cta": ["Baixar a Capa", "O que ela faz"],
+        "note": "Já disponível no Google Play. No iPhone, a Capa está em beta no TestFlight e chega em breve à App Store.",
         "alts": ["Conversa com a Capa: escolher foto de perfil, melhorar a qualidade, estilo artístico ou foto de pet", "Duas fotos de passaporte prontas com botões de download"],
         "what": ["O que a Capa faz", "Uma conversa, qualquer tipo de foto", "Nada de menus para aprender. Peça do jeito que você pediria a um fotógrafo."],
         "kinds": [
@@ -46,7 +46,7 @@ C = {
         "meta": "Costumamos responder em até dois dias úteis.",
         "email": "E-mail",
         "email_note": "Informe o modelo do seu celular, a versão do iOS ou do Android e a versão do app (no fim da aba Perfil). Se uma foto saiu errada, conte o que você tinha pedido.",
-        "beta": ["Participar do beta", "A Capa está em beta no TestFlight. Mande para a gente o e-mail do Apple ID que você usa no TestFlight e enviaremos um convite."],
+        "beta": ["Participar do beta para iPhone", "A Capa para iPhone está em beta no TestFlight. Mande para a gente o e-mail do Apple ID que você usa no TestFlight e enviaremos um convite."],
         "faq_h": "Perguntas frequentes",
         "faq": [
             ["Como funcionam os créditos?", "Cada foto custa créditos: normalmente 10, e 5 para melhorar a qualidade. Você pode perguntar o preço à Capa antes de começar. A Capa só cobra as fotos entregues, então uma foto que falhou não custa nada. Os planos adicionam créditos todo mês, e os pacotes de créditos nunca expiram."],

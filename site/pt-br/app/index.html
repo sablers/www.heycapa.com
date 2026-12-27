@@ -103,15 +103,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">Baixar a Capa</h1>
       <p class="lead">O estúdio de fotos com IA em que você só conversa: fotos de perfil, de documento e de pets.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/pt-br/support/">Sobre o beta</a>
+        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">Disponível no Google Play</a>
+        <a class="btn btn-ghost" href="/pt-br/support/#beta">Sobre o beta</a>
       </div>
       <p class="note">A Capa chega em breve à App Store. Você já pode testar o beta.</p>
-      <p class="note">A Capa para Android chega em breve.</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = false;
+    var storeLive = false, playLive = true;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";
