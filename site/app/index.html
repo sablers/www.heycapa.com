@@ -115,15 +115,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">Get Capa</h1>
       <p class="lead">The AI photo studio you just chat with: profile, ID and pet photos.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">Get it on Google Play</a>
-        <a class="btn btn-ghost" href="/support/#beta">About the beta</a>
+        <a class="btn btn-primary" href="/support/#beta">About the beta</a>
       </div>
       <p class="note">Capa is coming to the App Store soon. You can try the beta now.</p>
+      <p class="note">Capa for Android is coming soon.</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = true;
+    var storeLive = false, playLive = false;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";

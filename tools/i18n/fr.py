@@ -16,6 +16,7 @@ C = {
         "lead": "Capa est un petit phoque noir avec un appareil photo. Discutez avec lui, envoyez une ou deux photos, et il vous prépare photos d’identité et de passeport, portraits de profil et photos de votre animal.",
         "cta": ["Obtenir Capa", "Ce que Capa sait faire"],
         "note": "Disponible sur Google Play. Sur iPhone, Capa est en bêta sur TestFlight et arrive bientôt sur l’App Store.",
+        "note_soon": "Sur iPhone, Capa est en bêta sur TestFlight. Elle arrive bientôt sur l’App Store et Google Play.",
         "alts": ["Discussion avec Capa : choisir une photo de profil, un agrandissement, un style artistique ou une photo d’animal", "Deux photos de passeport terminées avec boutons de téléchargement"],
         "what": ["Ce que fait Capa", "Une seule conversation, toutes vos photos", "Aucun menu à apprendre. Demandez comme vous le feriez à un photographe."],
         "kinds": [

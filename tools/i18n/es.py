@@ -16,6 +16,7 @@ C = {
         "lead": "Capa es una pequeña foca negra con una cámara. Habla con ella, mándale una o dos fotos y te prepara fotos de carnet y pasaporte, retratos de perfil y fotos de tu mascota.",
         "cta": ["Obtener Capa", "Qué puede hacer"],
         "note": "Ya disponible en Google Play. En iPhone está en beta en TestFlight y llegará muy pronto al App Store.",
+        "note_soon": "En iPhone está en beta en TestFlight. Llegará muy pronto al App Store y a Google Play.",
         "alts": ["Chat con Capa: elegir foto de perfil, mejorar calidad, estilo artístico o foto de mascota", "Dos fotos de pasaporte terminadas con botones de descarga"],
         "what": ["Lo que hace Capa", "Una conversación, cualquier tipo de foto", "Sin menús que aprender. Pídelo como se lo pedirías a un fotógrafo."],
         "kinds": [

@@ -16,6 +16,7 @@ C = {
         "lead": "Capa is a little black seal with a camera. Chat with it, send a photo or two, and it makes ID and passport photos, profile headshots and pet portraits for you.",
         "cta": ["Get Capa", "What it makes"],
         "note": "On Google Play now. iPhone is in TestFlight beta and coming to the App Store soon.",
+        "note_soon": "iPhone is in TestFlight beta now. Coming to the App Store and Google Play soon.",
         "alts": ["Chat with Capa: choose a profile photo, upscale, art style or pet photo", "Two finished passport photos with download buttons"],
         "what": ["What Capa makes", "One conversation, every kind of photo", "No menus to learn. Say it the way you would to a photographer."],
         "kinds": [

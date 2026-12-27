@@ -48,7 +48,7 @@ APP_STORE_URL = f"https://apps.apple.com/app/id{APP_STORE_ID}"
 # Google Play, once the Android app is public there. The link carries the invite/code link as the install
 # referrer, so the app reads it on first launch (Play Install Referrer API).
 PLAY_PACKAGE = "com.sablers.capa"
-PLAY_LIVE = True
+PLAY_LIVE = False
 # Universal links / App Links: these paths open the app when it is installed (every language folder too).
 # The app handles /invite/ and /code/; /app/ just opens it (and sends everyone else to their store).
 APP_LINK_PATHS = ["invite", "code", "app"]
@@ -312,7 +312,7 @@ def home(mod, tag, prefix):
          "url": home_url, "inLanguage": tag, "publisher": {"@id": f"{DOMAIN}/#org"}},
         {"@type": "MobileApplication", "@id": f"{DOMAIN}/#app", "name": "Capa: AI Photo Studio", "alternateName": c["name"],
          "url": home_url, "image": f"{DOMAIN}/assets/icon-512.png", "screenshot": f"{DOMAIN}/assets/screens/light-home.jpg",
-         "description": h["desc"], "operatingSystem": "iOS, Android", "applicationCategory": "PhotographyApplication",
+         "description": h["desc"], "operatingSystem": "iOS, Android" if PLAY_LIVE else "iOS", "applicationCategory": "PhotographyApplication",
          "inLanguage": [t for _, t, _, _ in LANGS], "isAccessibleForFree": True,
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
          "featureList": [re.sub(r"<[^>]+>", "", html.unescape(k)) for k, _ in h["kinds"]],
@@ -329,7 +329,7 @@ def home(mod, tag, prefix):
           <a class="btn btn-primary" href="{base(prefix)}app/">{h['cta'][0]}</a>
           <a class="btn btn-ghost" href="#what">{h['cta'][1]}</a>
         </div>
-        <p class="note">{h['note']}</p>
+        <p class="note">{h['note'] if PLAY_LIVE else h['note_soon']}</p>
       </div>
 {phones(c)}
     </div>

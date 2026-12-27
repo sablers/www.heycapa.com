@@ -16,6 +16,7 @@ C = {
         "lead": "A Capa é uma focazinha preta com uma câmera. Converse com ela, mande uma ou duas fotos e ela prepara fotos 3x4 e de passaporte, fotos de perfil e retratos do seu pet.",
         "cta": ["Baixar a Capa", "O que ela faz"],
         "note": "Já disponível no Google Play. No iPhone, a Capa está em beta no TestFlight e chega em breve à App Store.",
+        "note_soon": "No iPhone, a Capa está em beta no TestFlight. Em breve na App Store e no Google Play.",
         "alts": ["Conversa com a Capa: escolher foto de perfil, melhorar a qualidade, estilo artístico ou foto de pet", "Duas fotos de passaporte prontas com botões de download"],
         "what": ["O que a Capa faz", "Uma conversa, qualquer tipo de foto", "Nada de menus para aprender. Peça do jeito que você pediria a um fotógrafo."],
         "kinds": [

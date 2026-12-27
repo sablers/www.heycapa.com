@@ -103,15 +103,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">カパを入手</h1>
       <p class="lead">話すだけでプロフィール・証明・ペットの写真を作れるAIフォトスタジオです。</p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">Google Playで手に入れよう</a>
-        <a class="btn btn-ghost" href="/ja/support/#beta">ベータ版について</a>
+        <a class="btn btn-primary" href="/ja/support/#beta">ベータ版について</a>
       </div>
       <p class="note">カパはまもなくApp Storeに登場します。今はベータ版を試せます。</p>
+      <p class="note">Android版カパもまもなく登場します。</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = true;
+    var storeLive = false, playLive = false;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";

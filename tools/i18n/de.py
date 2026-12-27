@@ -16,6 +16,7 @@ C = {
         "lead": "Capa ist eine kleine schwarze Robbe mit Kamera. Schreib ihr, schick ein oder zwei Fotos, und sie macht dir Passbilder, Profilfotos und Porträts deines Haustiers.",
         "cta": ["Capa holen", "Was Capa kann"],
         "note": "Jetzt bei Google Play. Für iPhone läuft die TestFlight-Beta, bald auch im App Store.",
+        "note_soon": "Für iPhone läuft die TestFlight-Beta. Bald im App Store und bei Google Play.",
         "alts": ["Chat mit Capa: Profilfoto, Hochskalieren, Kunststil oder Haustierfoto auswählen", "Zwei fertige Passbilder mit Download-Buttons"],
         "what": ["Was Capa macht", "Ein Gespräch, jede Art von Foto", "Keine Menüs zum Lernen. Sag es so, wie du es einem Fotografen sagen würdest."],
         "kinds": [

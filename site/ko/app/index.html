@@ -103,15 +103,15 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <h1 id="app-title">카파 받기</h1>
       <p class="lead">대화만 하면 프로필·증명·반려동물 사진을 만들어 주는 AI 사진 스튜디오예요.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="get-play" href="https://play.google.com/store/apps/details?id=com.sablers.capa">Google Play에서 받기</a>
-        <a class="btn btn-ghost" href="/ko/support/#beta">베타 안내 보기</a>
+        <a class="btn btn-primary" href="/ko/support/#beta">베타 안내 보기</a>
       </div>
       <p class="note">카파는 곧 App Store에 나와요. 지금은 베타로 써 볼 수 있어요.</p>
+      <p class="note">안드로이드용 카파도 곧 나와요.</p>
     </div>
   </section>
   <script>
   (function () {
-    var storeLive = false, playLive = true;
+    var storeLive = false, playLive = false;
     // Only our own invite/code links are passed on.
     var link = new URLSearchParams(location.search).get("link") || "";
     if (!/^https:\/\/www\.heycapa\.com\/([a-z]{2}(-[a-z]{2,4})?\/)?(invite|code)\/\?code=[A-Za-z0-9-]{1,20}$/.test(link)) link = "";
