@@ -25,21 +25,27 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script>
 (function(){try{
-var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var w=window,ready=null,queue=[],loading=false;
 var scrub=function(t,max){t=String(t||'')
 .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[email]')
 .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,'[id]')
 .replace(/\?[^\s#"']*=[^\s#"']*/g,'?[query]')
 .replace(/\+?\d[\d -]{8,}\d/g,'[number]');return t.length>max?t.slice(0,max)+'…':t;};
+var load=function(){if(loading)return;loading=true;
+var p=w.posthog=[];p._i=[];p.__SV=1;
 p._i.push(["phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL",{api_host:"https://us.i.posthog.com",persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
-disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:false,
+loaded:function(h){ready=h;queue.splice(0).forEach(function(x){h.captureException(x);});},
 before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
 ['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
-(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(x.mechanism)x.mechanism.handled=false;if(typeof x.value==='string')x.value=scrub(x.value,300);
 ((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
 q.site='heycapa.com';return e;}},'posthog']);
 var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);
+s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);};
+var report=function(x){if(!x)return;if(ready){ready.captureException(x);return;}if(queue.length<10)queue.push(x);load();};
+w.addEventListener('error',function(e){report(e.error);});
+w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 }catch(e){}})();
 </script>
 <meta property="og:type" content="website">
@@ -115,6 +121,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
           <tr><td>お問い合わせ・フィードバックで送った内容：種類、本文、スクリーンショット、アプリのバージョン・端末、返信用メールアドレス、選んだ場合は最近のチャット</td><td>お問い合わせへの返信、不具合の確認、確認後のクレジットによる補償</td><td>退会まで（ご依頼があればすぐに削除）</td></tr>
           <tr><td>アプリの利用状況：開いた画面、写真作成や購入などの操作、アプリのバージョン、機種、OS、言語、国、おおよその位置（IP アドレスから推定した市区町村レベル）、購入した商品と金額、エラー・クラッシュレポート（写真や文章は含みません）</td><td>アプリのうまく動く点・つまずく点を見つけて改善するため</td><td>最長2年</td></tr>
           <tr><td>アプリ操作画面の録画（写真は非表示）</td><td>わかりにくい画面や不具合を見つけて直すため</td><td>30日</td></tr>
+          <tr><td>本ウェブサイトのエラー：ページのアドレス（コードを除く）、ブラウザ、OS、言語、画面サイズ、おおよその位置（IP アドレスから推定した市区町村レベル）、エラーの技術情報</td><td>不具合のあるページを見つけて直すため</td><td>最長2年</td></tr>
         </tbody>
       </table></div>
       <p>サインインしなくても会話や写真の作成ができます。Apple または Google でのサインインは任意です。「Apple でサインイン」でメールを非公開にした場合、当社が受け取るのは Apple の中継用アドレスのみです。アップロード時に位置情報などの EXIF メタデータを削除します。広告用のトラッキングは行わず、個人情報を販売することもありません。 写真を初めて AI で処理する前に、アプリで同意をいただきます。写真から顔の特徴量(生体情報)を抽出・保存せず、顔認識や本人確認には使いません。</p>
@@ -124,6 +131,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p>画像を作り、メッセージを理解するために、お送りいただいた写真とテキストは、当社に代わって AI サービス事業者（現在は米国の OpenAI、Anthropic（Claude、チャットのメッセージ）、Google（Gemini）、Topaz Labs、Let's Enhance（Claid.ai）、Recraft（Recraft, Inc.、ロゴ・アイコンの作成。文字の説明のみを受け取り、写真は送りません）と、シンガポールの BytePlus（Seedream、BytePlus Pte. Ltd.、処理はマレーシア・インドネシア・EU）。各依頼は、その種類の写真を担当する事業者にのみ送られます）が処理します。事業者は結果を当社に返すためだけにデータを処理し、API の規約上、既定ではモデルの学習には使いません。米国の個人情報保護制度については、個人情報保護委員会が公表する情報をご参照ください。</p>
       <h2>利用状況の分析と画面録画</h2>
       <p>カパの改善のため、PostHog（PostHog, Inc.、米国）と Google Analytics for Firebase（Google LLC、米国）の分析ツールを利用しています。利用状況は氏名やメールではなく、アカウントから生成した符号化IDにひも付け、IPアドレスは保存しません。画面録画にはアプリで表示した画面と入力した文字が含まれますが、写真とパスワード欄は常に隠されます。録画は30日間保存します。エラー・クラッシュレポートには機種、OS、アプリのバージョン、エラーの技術情報のみが含まれ、写真やメッセージは含まれません。これらを広告に使ったり広告ネットワークに提供したりすることはありません。分析記録の削除をご希望の場合は <a href="mailto:support@sablers.com">support@sablers.com</a> までご連絡ください。</p>
+      <h2>本ウェブサイトについて</h2>
+      <p>www.heycapa.com では Cookie、広告、アクセス解析を使用していません。ページでエラーが起きたときだけ、ブラウザから当社の委託先である PostHog（PostHog, Inc.、米国）にエラーレポートが送信されます。レポートにはそのページの表示中だけ使うランダムな ID が付きますが、氏名・メール・アカウントとはひも付けず、IP アドレスは保存しません。メニューで選んだ言語はお使いのブラウザにのみ保存されます。本サイトは GitHub Pages（GitHub, Inc.、米国）で公開しており、GitHub はセキュリティのために訪問者の IP アドレスを記録します。</p>
       <h2>新機能・特典のお知らせ</h2>
       <p>新機能や特典のプッシュ通知は、同意した場合にだけお送りします。最初はオフで、AI の同意カードかプロフィール → 通知でオンにしたときだけ届きます。現地時間の日中(21時〜8時を除く)にだけ送り、プロフィール → 通知でいつでもオフにできます。同意・撤回するとアプリで内容と日時をお知らせします。同意の記録(内容・日時・経路)は証明のためアカウント削除まで保管します。写真の完成通知はこの設定と関係なく届きます。</p>
       <h2>お問い合わせ・フィードバック</h2>

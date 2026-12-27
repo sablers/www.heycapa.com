@@ -25,21 +25,27 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <script>
 (function(){try{
-var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var w=window,ready=null,queue=[],loading=false;
 var scrub=function(t,max){t=String(t||'')
 .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[email]')
 .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,'[id]')
 .replace(/\?[^\s#"']*=[^\s#"']*/g,'?[query]')
 .replace(/\+?\d[\d -]{8,}\d/g,'[number]');return t.length>max?t.slice(0,max)+'…':t;};
+var load=function(){if(loading)return;loading=true;
+var p=w.posthog=[];p._i=[];p.__SV=1;
 p._i.push(["phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL",{api_host:"https://us.i.posthog.com",persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
-disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:false,
+loaded:function(h){ready=h;queue.splice(0).forEach(function(x){h.captureException(x);});},
 before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
 ['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
-(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(x.mechanism)x.mechanism.handled=false;if(typeof x.value==='string')x.value=scrub(x.value,300);
 ((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
 q.site='heycapa.com';return e;}},'posthog']);
 var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);
+s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChild(s);};
+var report=function(x){if(!x)return;if(ready){ready.captureException(x);return;}if(queue.length<10)queue.push(x);load();};
+w.addEventListener('error',function(e){report(e.error);});
+w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 }catch(e){}})();
 </script>
 <meta property="og:type" content="website">
@@ -115,6 +121,7 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
           <tr><td>문의·피드백으로 보낸 내용: 분류, 글, 스크린샷, 앱 버전·기기, 답장 받을 이메일, 직접 고른 경우 최근 대화</td><td>문의 답변, 오류 확인, 검토 후 크레딧 보상</td><td>회원 탈퇴 시까지(요청하면 바로 삭제)</td></tr>
           <tr><td>앱 이용 기록: 연 화면, 사진 만들기·구매 같은 동작, 앱 버전, 기기 모델, OS, 언어, 국가, 대략적인 위치(IP 주소로 추정한 도시 수준), 구매한 상품과 금액, 오류·충돌 보고(사진·글 없음)</td><td>앱이 잘 되는 곳과 막히는 곳을 찾아 개선</td><td>최대 2년</td></tr>
           <tr><td>앱 사용 화면 녹화(사진은 가림)</td><td>헷갈리는 화면과 오류를 찾아 고치기</td><td>30일</td></tr>
+          <tr><td>이 웹사이트의 오류: 페이지 주소(코드 제외), 브라우저, OS, 언어, 화면 크기, 대략적인 위치(IP 주소로 추정한 도시 수준), 오류의 기술 정보</td><td>고장 난 페이지를 찾아 고치기</td><td>최대 2년</td></tr>
         </tbody>
       </table></div>
       <p>로그인하지 않고도 대화하고 사진을 만들 수 있습니다. Apple이나 Google 로그인은 선택입니다. Apple로 로그인할 때 이메일 가리기를 고르면 회사는 Apple이 만든 중계 주소만 받습니다. 사진을 올릴 때 위치 정보 등 EXIF 메타데이터를 지웁니다. 광고 추적 도구를 쓰지 않으며 개인정보를 판매하지 않습니다. 사진을 처음 AI로 처리하기 전에 앱에서 동의를 받습니다. 사진에서 얼굴 특징값(생체 인식 정보)을 뽑거나 저장하지 않으며, 얼굴 인식이나 신원 확인에 쓰지 않습니다.</p>
@@ -124,6 +131,8 @@ s.src="https://us-assets.i.posthog.com/static/array.js";document.head.appendChil
       <p>이미지를 만들고 메시지를 이해하기 위해, 보내 주신 사진과 글은 회사를 대신해 AI 서비스 제공자가 처리합니다. </p><ul><li>수탁자: OpenAI, L.L.C.(미국), Anthropic, PBC(Claude, 대화 메시지, 미국), Google LLC(Gemini, 미국), Topaz Labs(미국), Let's Enhance Inc.(Claid.ai, 미국), Recraft, Inc.(이미지 생성, 미국, 글로 된 설명만 전달하며 사진은 전달하지 않음), BytePlus Pte. Ltd.(Seedream, 싱가포르, 처리 지역 말레이시아·인도네시아·EU). 요청마다 해당 사진 작업을 맡는 업체에만 전송합니다.</li><li>이전 항목: 작업에 쓰인 사진과 메시지</li><li>이전 시점·방법: 사진 생성이나 답변을 요청할 때 암호화된 네트워크로 전송</li><li>보유 기간: 결과 반환에 필요한 기간(제공자 정책에 따름)</li></ul><p>제공자는 결과를 돌려주기 위해서만 데이터를 처리하며, API 약관상 기본적으로 모델 학습에 쓰지 않습니다. 국외 이전을 원하지 않으면 사진 생성 기능을 이용하지 않을 수 있으나, 이 경우 서비스 핵심 기능을 쓸 수 없습니다.</p>
       <h2>이용 분석 및 화면 녹화</h2>
       <p>카파를 개선하기 위해 PostHog와 Google Analytics for Firebase의 분석 도구를 씁니다. </p><ul><li>수탁자: PostHog, Inc.(미국), Google LLC(미국)</li><li>이전 항목: 앱 이용 기록, 화면 녹화, 오류·충돌 보고</li><li>이전 시점·방법: 앱을 쓰는 동안 암호화된 네트워크로 전송</li><li>보유 기간: 이용 기록 최대 2년, 화면 녹화 30일</li></ul><p>이용 기록은 이름이나 이메일이 아니라 계정에서 만든 암호화된 식별자로 구분하고, IP 주소는 저장하지 않습니다. 화면 녹화에는 앱에서 보는 화면과 입력한 글이 담기며, 사진과 비밀번호 칸은 항상 가려집니다. 오류·충돌 보고에는 기기 종류, OS, 앱 버전, 오류의 기술 정보만 담기고 사진이나 메시지는 담기지 않습니다. 이 정보는 광고에 쓰거나 광고 네트워크에 제공하지 않습니다. 분석 기록 삭제를 원하면 <a href="mailto:support@sablers.com">support@sablers.com</a>로 알려 주세요.</p>
+      <h2>웹사이트 이용</h2>
+      <p>www.heycapa.com은 쿠키, 광고, 방문 분석 도구를 쓰지 않습니다. 페이지에서 오류가 났을 때만 브라우저가 오류 보고를 보냅니다. </p><ul><li>수탁자: PostHog, Inc.(미국)</li><li>이전 항목: 위 표의 웹사이트 오류 정보</li><li>이전 시점·방법: 오류가 났을 때 암호화된 네트워크로 전송</li><li>보유 기간: 최대 2년</li></ul><p>오류 보고에는 그 페이지를 여는 동안만 쓰는 임의의 식별자가 붙으며, 이름·이메일·계정과 연결하지 않고 IP 주소는 저장하지 않습니다. 메뉴에서 고른 언어는 브라우저에만 저장합니다. 사이트는 GitHub Pages(GitHub, Inc., 미국)에서 제공하며, GitHub는 보안을 위해 방문자의 IP 주소를 기록합니다.</p>
       <h2>소식·혜택 알림(광고)</h2>
       <p>새 기능·혜택 소식 푸시는 따로 동의한 경우에만 보냅니다. 처음에는 꺼져 있고, AI 동의 카드나 프로필 → 알림에서 직접 켤 때만 받습니다. 현지 시간 낮(오후 9시~오전 8시 제외)에만 보내며, 프로필 → 알림에서 언제든 끌 수 있습니다. 동의하거나 철회하면 그 결과와 날짜를 앱에서 알려 드리고, 동의는 2년마다 계속 받을지 다시 여쭙니다. 동의 기록(여부, 일시, 경로)은 증빙을 위해 회원 탈퇴 시까지 보관합니다. 사진 완성 알림은 이 동의와 관계없이 옵니다.</p>
       <h2>문의·피드백</h2>

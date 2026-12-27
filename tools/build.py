@@ -33,7 +33,9 @@ VERIFY = {
     "msvalidate.01": "",
 }
 # PostHog error tracking (project Capa 824231, US). A public client key; empty = no script.
-# Only JavaScript errors are sent: no page views, clicks, replay, cookies or storage. URLs lose their
+# PostHog's script loads only after a page hits a JavaScript error, so an ordinary visit never contacts it.
+# Only errors are sent: no page views, clicks, replay, cookies or storage. The privacy policy's "This website"
+# section says exactly this; change both together. URLs lose their
 # query (invite and code links carry codes) and messages are scrubbed in before_send.
 POSTHOG_KEY = "phc_xdqSvg2CKyUZJjow2s7m7vn2v2Wj9Mn8oPxnqymzcPzL"
 POSTHOG_HOST = "https://us.i.posthog.com"
@@ -166,21 +168,27 @@ for(var i=0;i<langs.length;i++){
 
 ERRORS = """<script>
 (function(){try{
-var w=window,p=w.posthog=w.posthog||[];if(p.__SV)return;p._i=[];p.__SV=1;
+var w=window,ready=null,queue=[],loading=false;
 var scrub=function(t,max){t=String(t||'')
 .replace(/[A-Za-z0-9._%%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g,'[email]')
 .replace(/\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b/gi,'[id]')
 .replace(/\\?[^\\s#"']*=[^\\s#"']*/g,'?[query]')
 .replace(/\\+?\\d[\\d -]{8,}\\d/g,'[number]');return t.length>max?t.slice(0,max)+'\u2026':t;};
+var load=function(){if(loading)return;loading=true;
+var p=w.posthog=[];p._i=[];p.__SV=1;
 p._i.push([%s,{api_host:%s,persistence:'memory',autocapture:false,capture_pageview:false,capture_pageleave:false,
-disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,capture_exceptions:false,
+loaded:function(h){ready=h;queue.splice(0).forEach(function(x){h.captureException(x);});},
 before_send:function(e){if(!e||e.event!=='$exception')return null;var q=e.properties||{};
 ['$current_url','$referrer','$initial_current_url','$initial_referrer','$session_entry_url','$session_entry_referrer'].forEach(function(k){if(typeof q[k]==='string')q[k]=q[k].split(/[?#]/)[0];});
-(q.$exception_list||[]).forEach(function(x){if(!x)return;if(typeof x.value==='string')x.value=scrub(x.value,300);
+(q.$exception_list||[]).forEach(function(x){if(!x)return;if(x.mechanism)x.mechanism.handled=false;if(typeof x.value==='string')x.value=scrub(x.value,300);
 ((x.stacktrace||{}).frames||[]).forEach(function(f){if(f&&typeof f.filename==='string')f.filename=f.filename.split(/[?#]/)[0];if(f&&typeof f.abs_path==='string')f.abs_path=f.abs_path.split(/[?#]/)[0];});});
 q.site='heycapa.com';return e;}},'posthog']);
 var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-s.src=%s;document.head.appendChild(s);
+s.src=%s;document.head.appendChild(s);};
+var report=function(x){if(!x)return;if(ready){ready.captureException(x);return;}if(queue.length<10)queue.push(x);load();};
+w.addEventListener('error',function(e){report(e.error);});
+w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 }catch(e){}})();
 </script>"""
 
