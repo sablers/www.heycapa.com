@@ -6,7 +6,8 @@ C = {
     "lang_label": "Sprache",
     "footer": "© 2026 Sablers. Capa ist eine App von Sablers.",
     "updated": "Stand",
-    "date": "27. Dezember 2026",
+    "privacy_date": "27. Dezember 2026",
+    "terms_date": "27. Dezember 2026",
     "home": {
         "title": "Capa: KI-Fotostudio · Passbilder, Profilfotos und Tierporträts im Chat",
         "desc": "Capa ist eine schwarze Robbe mit Kamera. Sag ihr, was du brauchst, und sie macht aus deinen eigenen Fotos Pass- und Bewerbungsbilder, Profilfotos und Porträts deines Haustiers.",
@@ -33,8 +34,8 @@ C = {
         ],
         "facts": ["Gut zu wissen", "Faire Credits, sorgfältiger Umgang mit deinen Fotos"],
         "fact_items": [
-            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und du kannst Capa vor dem Start nach dem Preis fragen. Misslungene Fotos sind kostenlos. Zur Anmeldung schenken wir dir 60 Credits."],
-            ["Erst chatten, später anmelden", "Chatte als Gast mit Capa. Melde dich mit Apple oder Google an, wenn du Fotos erstellen willst."],
+            ["Bezahlt wird pro Foto", "Ein Foto kostet meist 10 Credits, und du kannst Capa vor dem Start nach dem Preis fragen. Misslungene Fotos sind kostenlos. Zum Ausprobieren schenken wir dir 30 Credits und bei der ersten Anmeldung 30 weitere."],
+            ["Ohne Anmeldung", "Chatte mit Capa und erstelle sofort Fotos. Melde dich nur dann mit Apple oder Google an, wenn du möchtest."],
             ["Fotos werden automatisch gelöscht", "Hochgeladene Fotos werden nach 7 Tagen von unserem Server gelöscht, Ergebnisse nach 30 Tagen. {privacy}"],
         ],
         "privacy_link": "Datenschutzerklärung",
@@ -50,8 +51,8 @@ C = {
         "faq_h": "Häufige Fragen",
         "faq": [
             ["Wie funktionieren Credits?", "Jedes Foto kostet Credits: meist 10, beim Hochskalieren 5. Frag Capa vor dem Start einfach nach dem Preis. Berechnet werden nur die Fotos, die tatsächlich fertig werden – ein misslungenes Foto kostet nichts. Abos bringen jeden Monat Credits, und Credit-Pakete verfallen nie."],
-            ["Gibt es Gratis-Credits?", "Ja. Bei der Anmeldung bekommst du 60 Credits. Die Willkommens-Credits verfallen nach 30 Tagen."],
-            ["Brauche ich ein Konto?", "Chatten kannst du als Gast. Um Fotos zu erstellen, meldest du dich mit Apple oder Google an – so bleiben Credits, Käufe und Fotos erhalten, wenn du das Handy wechselst."],
+            ["Gibt es Gratis-Credits?", "Ja. Zum Start bekommst du 30 Credits, einmal pro Handy, und bei der ersten Anmeldung 30 weitere. Sie verfallen nach 30 Tagen."],
+            ["Brauche ich ein Konto?", "Nein. Du kannst ohne Konto chatten und Fotos erstellen. Melde dich mit Apple oder Google an, wenn du Credits und Fotos auf einem anderen Handy weiternutzen willst."],
             ["Wird mein Passbild akzeptiert?", "Capa hält sich an die Vorgaben zu Format und Hintergrund für das gewählte Dokument, die letzte Entscheidung trifft aber immer die ausstellende Behörde. Prüfe die offiziellen Anforderungen, bevor du es einreichst."],
             ["Wo werden meine Fotos gespeichert?", "Dein Chat und deine Mediathek liegen auf deinem Smartphone. Fotos, die du schickst, bleiben höchstens 7 Tage auf unserem Server, Ergebnisse höchstens 30 Tage – danach werden sie automatisch gelöscht. Mehr dazu in der {privacy}."],
             ["Wie lösche ich mein Konto?", "Gehe zu Profil → Konto löschen. Dein Konto, deine Fotos, Ergebnisse, Credits und Anmeldedaten werden sofort von unserem Server gelöscht. Nur Zahlungsnachweise bleiben gesetzlich 5 Jahre gespeichert, ohne Angaben, die dich identifizieren. Wenn du ein Abo hast, kündige es zusätzlich in den iPhone-Einstellungen oder in Google Play. Wenn du die App nicht mehr hast, schreib uns von der E-Mail-Adresse deines Capa-Kontos; wir löschen es innerhalb von 30 Tagen."],
@@ -79,7 +80,7 @@ C = {
             ["Wie du die App nutzt: geöffnete Bildschirme, Aktionen wie Foto erstellen oder Kauf, App-Version, Gerätemodell, Betriebssystem, Sprache, Land und ungefährer Standort (auf Stadtebene, aus deiner IP-Adresse geschätzt), gekauftes Produkt und Preis sowie Fehler- und Absturzberichte (ohne Fotos oder Texte)", "Um zu sehen, was in der App funktioniert oder hakt, und sie zu verbessern", "Bis zu 2 Jahre"],
             ["Bildschirmaufzeichnungen deiner App-Sitzungen, Fotos ausgeblendet", "Um verwirrende Bildschirme und Fehler zu finden und zu beheben", "30 Tage"],
         ],
-        "after_table": "Du kannst als Gast chatten, ohne dich anzumelden. Um Fotos zu erstellen, meldest du dich mit Apple oder Google an. Wenn du bei „Mit Apple anmelden“ deine E-Mail-Adresse verbirgst, erhalten wir nur eine private Weiterleitungsadresse. Beim Hochladen entfernen wir Standort- und andere EXIF-Metadaten aus den Fotos. Wir setzen keine Werbe-Tracker ein und verkaufen deine Daten nicht. Bevor deine Fotos zum ersten Mal von KI verarbeitet werden, fragt die App nach deiner Einwilligung. Wir extrahieren oder speichern keine Gesichtsmerkmale (biometrische Daten) aus deinen Fotos und nutzen sie nicht zur Gesichtserkennung oder Identifizierung.",
+        "after_table": "Du kannst ohne Anmeldung chatten und Fotos erstellen. Die Anmeldung mit Apple oder Google ist freiwillig. Wenn du bei „Mit Apple anmelden“ deine E-Mail-Adresse verbirgst, erhalten wir nur eine private Weiterleitungsadresse. Beim Hochladen entfernen wir Standort- und andere EXIF-Metadaten aus den Fotos. Wir setzen keine Werbe-Tracker ein und verkaufen deine Daten nicht. Bevor deine Fotos zum ersten Mal von KI verarbeitet werden, fragt die App nach deiner Einwilligung. Wir extrahieren oder speichern keine Gesichtsmerkmale (biometrische Daten) aus deinen Fotos und nutzen sie nicht zur Gesichtserkennung oder Identifizierung.",
         "sections": [
             ["Auf deinem Smartphone", "Dein Chat, deine Mediathek und heruntergeladene Fotos werden auf deinem Gerät gespeichert. Den Chat kannst du im Profil leeren, und beim Löschen der App werden die lokalen Daten entfernt. Capa fragt nur nach Zugriff auf Kamera und Fotomediathek, damit du Fotos aufnehmen oder auswählen und Ergebnisse beim Tippen auf Herunterladen speichern kannst. Wenn du unter Android den Fotozugriff erlaubst, zeigt Capa deine neuesten Fotos unter dem Eingabefeld zur Auswahl an; nur Fotos, die du sendest, verlassen dein Smartphone. Unter Android nutzen wir außerdem Google Play Integrity, um zu prüfen, ob Anfragen von der echten App kommen. Google erhält dafür technische Angaben zu App und Gerät, nie deine Fotos oder Nachrichten."],
             ["Verarbeitung durch KI", "Um Bilder zu erstellen und deine Nachrichten zu verstehen, werden die Fotos und Texte, die du schickst, von KI-Dienstleistern als Auftragsverarbeiter in unserem Auftrag verarbeitet, derzeit OpenAI, Anthropic (Claude, für Chatnachrichten), Google (Gemini), Topaz Labs, Let's Enhance (Claid.ai) und Recraft (Recraft, Inc., für Logos und Symbole; erhält nur die Textbeschreibung, nie deine Fotos), alle mit Sitz in den USA, sowie BytePlus (Seedream, BytePlus Pte. Ltd., Singapur; Verarbeitung in Malaysia, Indonesien und der EU); jede Anfrage geht nur an den Anbieter, der diese Art von Foto bearbeitet. Sie verarbeiten die Daten nur, um uns ein Ergebnis zurückzugeben, und nutzen sie laut ihren API-Bedingungen standardmäßig nicht zum Training ihrer Modelle. Für die Übermittlung in die USA bestehen geeignete Garantien, etwa die EU-Standardvertragsklauseln."],
@@ -100,7 +101,7 @@ C = {
         "h1": "Nutzungsbedingungen",
         "intro": "Diese Bedingungen gelten für <strong>Capa: AI Photo Studio</strong>, angeboten von Sablers. Mit der Nutzung von Capa stimmst du ihnen zu. Wenn du die iPhone-App nutzt, stimmst du auch Apples Standard-Endbenutzer-Lizenzvertrag (EULA) zu.",
         "sections": [
-            ["Gäste und Konten", "Du kannst als Gast mit Capa chatten. Zum Erstellen von Fotos brauchst du ein Konto, das du mit Apple oder Google anlegst. Schütze dein Konto; du bist für die Aktivitäten darin verantwortlich."],
+            ["Gäste und Konten", "Du kannst als Gast mit Capa chatten und Fotos erstellen. Ein Konto, das du mit Apple oder Google anlegst, ist freiwillig. Schütze dein Konto; du bist für die Aktivitäten darin verantwortlich."],
             ["Deine Fotos", "Die Rechte an den Fotos, die du schickst, und an den Ergebnissen bleiben bei dir. Du erlaubst uns, sie ausschließlich zur Bereitstellung des Dienstes zu verarbeiten. Lade nur Fotos hoch, die du verwenden darfst, und niemals Fotos anderer Personen ohne deren Einwilligung."],
             ["Zulässige Nutzung", "<ul><li>Keine rechtswidrigen, sexuellen, hasserfüllten oder belästigenden Inhalte und nichts, was Minderjährigen schadet.</li><li>Kein Identitätsmissbrauch, keine gefälschten Ausweisdokumente und keine Versuche, Behörden zu täuschen.</li><li>Keine Versuche, den Dienst zu stören, zu überlasten oder zurückzuentwickeln.</li></ul><p>Anfragen, die gegen diese Regeln verstoßen, können wir ablehnen und betroffene Konten sperren.</p>"],
             ["KI-Ergebnisse", "Die Ergebnisse werden von einer KI erstellt und können Fehler enthalten. Pass- und Ausweisbilder folgen den Vorgaben für das gewählte Dokument, ob sie akzeptiert werden, entscheidet aber die ausstellende Behörde. Prüfe die Ergebnisse vor der Verwendung."],
