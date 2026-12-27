@@ -2,6 +2,11 @@
 
 먼저 [README.md](README.md)를 읽어요. 문구는 `tools/i18n/<lang>.py`를 고치고 `python3 tools/build.py`로 `site/`를 다시 만들어 같이 커밋해요. 새 AI 공급자나 보관 기간 변경은 처리방침을 같은 날 고쳐요.
 
+## 검증과 배포
+
+- `python3 -B tools/test_build_check.py`로 생성 사이트를 검증해요. 모든 PR/main CI에서 같은 검사를 돌려요. 사이트·생성 도구 변경은 정확한 로컬 결과를 남겨요.
+- main 머지는 배포하지 않아요. 운영 배포는 서명된 현재 main SHA와 성공한 동일 SHA CI를 확인한 뒤 `Deploy GitHub Pages` 수동 실행의 `source_sha`로 정확히 선택해요. 기존 Pages 환경·숨김 app-link 파일·배포 후 확인은 유지해요.
+
 ## 문서 규칙 (Capa 레포 공통, capa-server [ADR-0001](https://github.com/sablers/capa-server/blob/main/docs/decisions/0001-record-decisions.md))
 
 - README와 문서는 **지금 사실만** 적어요. 바뀌면 그 자리를 고쳐 쓰고, 날짜별 경과·배포 기록을 덧붙이지 않아요. 경과는 git·PR이 기록해요.

@@ -1,12 +1,16 @@
 name: Deploy GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact signed current main commit with successful generated-site CI
+        required: true
+        type: string
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -21,10 +25,39 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify manual release source
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const source = context.payload.inputs?.source_sha;
+            if (context.eventName !== 'workflow_dispatch' || context.ref !== 'refs/heads/main' ||
+                !/^[a-f0-9]{40}$/.test(source) || source !== context.sha) {
+              throw new Error('Manual Pages release requires the exact main SHA.');
+            }
+            const {data: main} = await github.rest.repos.getCommit({...context.repo, ref: 'main'});
+            if (main.sha !== source || main.commit.verification.verified !== true) {
+              throw new Error('Release source must be exact signed current main.');
+            }
+            const {data: checks} = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'generated-site-check.yml', event: 'push', branch: 'main',
+              head_sha: source, per_page: 1,
+            });
+            const runs = checks.workflow_runs;
+            if (runs.length !== 1 || runs[0].head_sha !== source || runs[0].head_branch !== 'main' ||
+                runs[0].event !== 'push' || runs[0].status !== 'completed' || runs[0].conclusion !== 'success') {
+              throw new Error('Exact signed main generated-site CI must pass before release.');
+            }
+
       - name: Check out site
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Verify exact generated site
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B tools/build.py --check
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
