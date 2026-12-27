@@ -11,11 +11,12 @@ C = {
     "home": {
         "title": "Capa : studio photo IA · Photos d’identité, de profil et d’animaux, il suffit de demander",
         "desc": "Capa est un phoque noir avec un appareil photo. Dites-lui ce qu’il vous faut : à partir de vos propres photos, il réalise photos d’identité et de passeport, portraits de profil et photos de votre animal.",
-        "eyebrow": "Capa: AI Photo Studio · pour iPhone",
+        "eyebrow": "Capa: AI Photo Studio · pour iPhone et Android",
         "h1": "Dites à Capa<br>la photo qu’il vous faut",
         "lead": "Capa est un petit phoque noir avec un appareil photo. Discutez avec lui, envoyez une ou deux photos, et il vous prépare photos d’identité et de passeport, portraits de profil et photos de votre animal.",
-        "cta": ["Rejoindre la bêta", "Ce que Capa sait faire"],
-        "note": "En bêta sur TestFlight. Bientôt sur l’App Store.",
+        "cta": ["Obtenir Capa", "Ce que Capa sait faire"],
+        "note": "Disponible sur Google Play. Sur iPhone, Capa est en bêta sur TestFlight et arrive bientôt sur l’App Store.",
+        "note_soon": "Sur iPhone, Capa est en bêta sur TestFlight. Elle arrive bientôt sur l’App Store et Google Play.",
         "alts": ["Discussion avec Capa : choisir une photo de profil, un agrandissement, un style artistique ou une photo d’animal", "Deux photos de passeport terminées avec boutons de téléchargement"],
         "what": ["Ce que fait Capa", "Une seule conversation, toutes vos photos", "Aucun menu à apprendre. Demandez comme vous le feriez à un photographe."],
         "kinds": [
@@ -47,7 +48,7 @@ C = {
         "meta": "Nous répondons généralement sous deux jours ouvrés.",
         "email": "E-mail",
         "email_note": "Indiquez le modèle de votre téléphone, sa version d’iOS ou d’Android et la version de l’app (en bas de l’onglet Profil). Si une photo est ratée, dites-nous ce que vous aviez demandé.",
-        "beta": ["Rejoindre la bêta", "Capa est en bêta sur TestFlight. Envoyez-nous l’adresse e-mail de l’identifiant Apple que vous utilisez sur TestFlight, et nous vous enverrons une invitation."],
+        "beta": ["Rejoindre la bêta iPhone", "Capa pour iPhone est en bêta sur TestFlight. Envoyez-nous l’adresse e-mail de l’identifiant Apple que vous utilisez sur TestFlight, et nous vous enverrons une invitation."],
         "faq_h": "Questions fréquentes",
         "faq": [
             ["Comment fonctionnent les crédits ?", "Chaque photo coûte des crédits : 10 en général, 5 pour un agrandissement. Vous pouvez demander le prix à Capa avant de commencer. Capa ne facture que les photos livrées : une photo ratée ne coûte rien. Les abonnements ajoutent des crédits chaque mois, et les packs de crédits n’expirent jamais."],

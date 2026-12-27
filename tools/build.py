@@ -312,7 +312,7 @@ def home(mod, tag, prefix):
          "url": home_url, "inLanguage": tag, "publisher": {"@id": f"{DOMAIN}/#org"}},
         {"@type": "MobileApplication", "@id": f"{DOMAIN}/#app", "name": "Capa: AI Photo Studio", "alternateName": c["name"],
          "url": home_url, "image": f"{DOMAIN}/assets/icon-512.png", "screenshot": f"{DOMAIN}/assets/screens/light-home.jpg",
-         "description": h["desc"], "operatingSystem": "iOS", "applicationCategory": "PhotographyApplication",
+         "description": h["desc"], "operatingSystem": "iOS, Android" if PLAY_LIVE else "iOS", "applicationCategory": "PhotographyApplication",
          "inLanguage": [t for _, t, _, _ in LANGS], "isAccessibleForFree": True,
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
          "featureList": [re.sub(r"<[^>]+>", "", html.unescape(k)) for k, _ in h["kinds"]],
@@ -326,10 +326,10 @@ def home(mod, tag, prefix):
         <h1 id="hero-title">{h['h1']}</h1>
         <p class="lead">{h['lead']}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{base(prefix)}support/#beta">{h['cta'][0]}</a>
+          <a class="btn btn-primary" href="{base(prefix)}app/">{h['cta'][0]}</a>
           <a class="btn btn-ghost" href="#what">{h['cta'][1]}</a>
         </div>
-        <p class="note">{h['note']}</p>
+        <p class="note">{h['note'] if PLAY_LIVE else h['note_soon']}</p>
       </div>
 {phones(c)}
     </div>
@@ -448,15 +448,15 @@ for mod, tag, prefix, locale in LANGS:
 # Invite links from the app: /invite/?code=ABC123 (English; the language detector forwards to
 # /ko/invite/?code=… etc.). The code is read in the browser; nothing is sent anywhere.
 INVITE = {
-    "en": ("You're invited to Capa", "Your friend invited you to Capa, the AI photo studio you just chat with. Join with this code and make your first photo: you both get 50 credits.", "Invite code", "Copy code", "Copied!", "Open in Capa", "Get Capa", ["Get Capa on your iPhone.", "Open the invite in Capa, or paste the code in Profile › Invite friends.", "Make your first photo: 50 credits each."], "This invite link has no code. Ask your friend to send it again."),
-    "ko": ("카파에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "카파에서 열기", "카파 받기", ["iPhone에 카파를 설치해요.", "카파에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
-    "ja": ("カパに招待されました", "友だちが、話すだけで写真を作れるAIフォトスタジオ「カパ」に招待してくれました。このコードで始めて初めての写真を作ると、2人とも50クレジットもらえます。", "招待コード", "コードをコピー", "コピーしました！", "カパで開く", "カパを入手", ["iPhoneにカパを入れます。", "カパで招待を開くか、プロフィール › 友だちを招待 にコードを貼り付けます。", "初めての写真を作ると2人とも50クレジット。"], "このリンクには招待コードがありません。友だちにもう一度送ってもらってください。"),
-    "zh_hans": ("你被邀请使用卡帕", "好友邀请你使用卡帕：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。", "邀请码", "复制邀请码", "已复制！", "在卡帕中打开", "获取卡帕", ["在 iPhone 上安装卡帕。", "在卡帕中打开邀请，或在“我的 › 邀请好友”粘贴邀请码。", "做出第一张照片，各得 50 点数。"], "这个链接没有邀请码，请让好友再发一次。"),
-    "zh_hant": ("你受邀使用卡帕", "好友邀請你使用卡帕：聊聊天就能做照片的 AI 照相館。用這個邀請碼加入並做出第一張照片，你們各得 50 點數。", "邀請碼", "複製邀請碼", "已複製！", "在卡帕中開啟", "取得卡帕", ["在 iPhone 上安裝卡帕。", "在卡帕中開啟邀請，或在「個人檔案 › 邀請好友」貼上邀請碼。", "做出第一張照片，各得 50 點數。"], "這個連結沒有邀請碼，請好友再傳一次。"),
-    "es": ("Te invitaron a Capa", "Un amigo te invitó a Capa, el estudio de fotos con IA con el que solo charlas. Únete con este código y haz tu primera foto: ambos reciben 50 créditos.", "Código de invitación", "Copiar código", "¡Copiado!", "Abrir en Capa", "Obtener Capa", ["Instala Capa en tu iPhone.", "Abre la invitación en Capa o pega el código en Perfil › Invitar amigos.", "Haz tu primera foto: 50 créditos cada uno."], "Este enlace no tiene código. Pide a tu amigo que lo envíe de nuevo."),
-    "fr": ("Vous êtes invité sur Capa", "Un ami vous invite sur Capa, le studio photo IA avec qui il suffit de discuter. Rejoignez-le avec ce code et faites votre première photo : vous recevez chacun 50 crédits.", "Code d'invitation", "Copier le code", "Copié !", "Ouvrir dans Capa", "Obtenir Capa", ["Installez Capa sur votre iPhone.", "Ouvrez l'invitation dans Capa, ou collez le code dans Profil › Inviter des amis.", "Faites votre première photo : 50 crédits chacun."], "Ce lien n'a pas de code. Demandez à votre ami de le renvoyer."),
-    "de": ("Du bist zu Capa eingeladen", "Ein Freund lädt dich zu Capa ein, dem KI-Fotostudio, mit dem du einfach chattest. Starte mit diesem Code und mach dein erstes Foto: Ihr bekommt beide 50 Credits.", "Einladungscode", "Code kopieren", "Kopiert!", "In Capa öffnen", "Capa holen", ["Installiere Capa auf deinem iPhone.", "Öffne die Einladung in Capa oder füge den Code unter Profil › Freunde einladen ein.", "Mach dein erstes Foto: je 50 Credits."], "Dieser Link hat keinen Code. Bitte deinen Freund, ihn noch einmal zu schicken."),
-    "pt_br": ("Você foi convidado para a Capa", "Um amigo convidou você para a Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.", "Código de convite", "Copiar código", "Copiado!", "Abrir na Capa", "Baixar a Capa", ["Instale a Capa no seu iPhone.", "Abra o convite na Capa ou cole o código em Perfil › Convidar amigos.", "Faça a primeira foto: 50 créditos para cada um."], "Este link não tem código. Peça ao seu amigo para enviar de novo."),
+    "en": ("You're invited to Capa", "Your friend invited you to Capa, the AI photo studio you just chat with. Join with this code and make your first photo: you both get 50 credits.", "Invite code", "Copy code", "Copied!", "Open in Capa", "Get Capa", ["Get Capa on your phone.", "Open the invite in Capa, or paste the code in Profile › Invite friends.", "Make your first photo: 50 credits each."], "This invite link has no code. Ask your friend to send it again."),
+    "ko": ("카파에 초대받았어요", "친구가 대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에 초대했어요. 이 코드로 시작해서 첫 사진을 만들면 둘 다 50 크레딧을 받아요.", "초대 코드", "코드 복사", "복사했어요!", "카파에서 열기", "카파 받기", ["휴대폰에 카파를 설치해요.", "카파에서 초대를 열거나, 프로필 › 친구 초대에 코드를 붙여 넣어요.", "첫 사진을 만들면 둘 다 50 크레딧."], "초대 코드가 없는 링크예요. 친구에게 다시 보내 달라고 해 주세요."),
+    "ja": ("カパに招待されました", "友だちが、話すだけで写真を作れるAIフォトスタジオ「カパ」に招待してくれました。このコードで始めて初めての写真を作ると、2人とも50クレジットもらえます。", "招待コード", "コードをコピー", "コピーしました！", "カパで開く", "カパを入手", ["スマートフォンにカパを入れます。", "カパで招待を開くか、プロフィール › 友だちを招待 にコードを貼り付けます。", "初めての写真を作ると2人とも50クレジット。"], "このリンクには招待コードがありません。友だちにもう一度送ってもらってください。"),
+    "zh_hans": ("你被邀请使用卡帕", "好友邀请你使用卡帕：一个聊聊天就能做照片的 AI 照相馆。用这个邀请码加入并做出第一张照片，你们各得 50 点数。", "邀请码", "复制邀请码", "已复制！", "在卡帕中打开", "获取卡帕", ["在手机上安装卡帕。", "在卡帕中打开邀请，或在“我的 › 邀请好友”粘贴邀请码。", "做出第一张照片，各得 50 点数。"], "这个链接没有邀请码，请让好友再发一次。"),
+    "zh_hant": ("你受邀使用卡帕", "好友邀請你使用卡帕：聊聊天就能做照片的 AI 照相館。用這個邀請碼加入並做出第一張照片，你們各得 50 點數。", "邀請碼", "複製邀請碼", "已複製！", "在卡帕中開啟", "取得卡帕", ["在手機上安裝卡帕。", "在卡帕中開啟邀請，或在「個人檔案 › 邀請好友」貼上邀請碼。", "做出第一張照片，各得 50 點數。"], "這個連結沒有邀請碼，請好友再傳一次。"),
+    "es": ("Te invitaron a Capa", "Un amigo te invitó a Capa, el estudio de fotos con IA con el que solo charlas. Únete con este código y haz tu primera foto: ambos reciben 50 créditos.", "Código de invitación", "Copiar código", "¡Copiado!", "Abrir en Capa", "Obtener Capa", ["Instala Capa en tu móvil.", "Abre la invitación en Capa o pega el código en Perfil › Invitar amigos.", "Haz tu primera foto: 50 créditos cada uno."], "Este enlace no tiene código. Pide a tu amigo que lo envíe de nuevo."),
+    "fr": ("Vous êtes invité sur Capa", "Un ami vous invite sur Capa, le studio photo IA avec qui il suffit de discuter. Rejoignez-le avec ce code et faites votre première photo : vous recevez chacun 50 crédits.", "Code d'invitation", "Copier le code", "Copié !", "Ouvrir dans Capa", "Obtenir Capa", ["Installez Capa sur votre téléphone.", "Ouvrez l'invitation dans Capa, ou collez le code dans Profil › Inviter des amis.", "Faites votre première photo : 50 crédits chacun."], "Ce lien n'a pas de code. Demandez à votre ami de le renvoyer."),
+    "de": ("Du bist zu Capa eingeladen", "Ein Freund lädt dich zu Capa ein, dem KI-Fotostudio, mit dem du einfach chattest. Starte mit diesem Code und mach dein erstes Foto: Ihr bekommt beide 50 Credits.", "Einladungscode", "Code kopieren", "Kopiert!", "In Capa öffnen", "Capa holen", ["Installiere Capa auf deinem Smartphone.", "Öffne die Einladung in Capa oder füge den Code unter Profil › Freunde einladen ein.", "Mach dein erstes Foto: je 50 Credits."], "Dieser Link hat keinen Code. Bitte deinen Freund, ihn noch einmal zu schicken."),
+    "pt_br": ("Você foi convidado para a Capa", "Um amigo convidou você para a Capa, o estúdio de fotos com IA em que você só conversa. Entre com este código e faça sua primeira foto: vocês dois ganham 50 créditos.", "Código de convite", "Copiar código", "Copiado!", "Abrir na Capa", "Baixar a Capa", ["Instale a Capa no seu celular.", "Abra o convite na Capa ou cole o código em Perfil › Convidar amigos.", "Faça a primeira foto: 50 créditos para cada um."], "Este link não tem código. Peça ao seu amigo para enviar de novo."),
 }
 
 
@@ -522,15 +522,15 @@ for mod, tag, prefix, locale in LANGS:
 # Code links from the app: /code/?code=SPRING-50 opens Profile › Enter code in Capa with the code filled in
 # (capa://redeem?code=…). Same shape as the invite page; promo codes and invite codes both work there.
 CODE = {
-    "en": ("You've got a Capa code", "Enter this code in Capa, the AI photo studio you just chat with, to get credits or a gift.", "Code", "Copy code", "Copied!", "Enter in Capa", "Get Capa", ["Get Capa on your iPhone.", "Tap Enter in Capa, or paste the code in Profile › Enter code.", "Tap Redeem and it's yours."], "This link has no code. Ask for it to be sent again."),
-    "ko": ("카파 코드가 도착했어요", "대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에서 이 코드를 등록하면 크레딧이나 선물을 받아요.", "코드", "코드 복사", "복사했어요!", "카파에서 등록하기", "카파 받기", ["iPhone에 카파를 설치해요.", "카파에서 등록하기를 누르거나, 프로필 › 코드 입력에 코드를 붙여 넣어요.", "등록을 누르면 바로 받아요."], "코드가 없는 링크예요. 다시 보내 달라고 해 주세요."),
-    "ja": ("カパのコードが届きました", "話すだけで写真を作れるAIフォトスタジオ「カパ」でこのコードを登録すると、クレジットやプレゼントがもらえます。", "コード", "コードをコピー", "コピーしました！", "カパで登録", "カパを入手", ["iPhoneにカパを入れます。", "「カパで登録」をタップするか、プロフィール › コードを入力 にコードを貼り付けます。", "登録をタップすればすぐに受け取れます。"], "このリンクにはコードがありません。もう一度送ってもらってください。"),
-    "zh_hans": ("你收到了一个卡帕兑换码", "在卡帕（聊聊天就能做照片的 AI 照相馆）中兑换这个码，即可获得点数或礼物。", "兑换码", "复制兑换码", "已复制！", "在卡帕中兑换", "获取卡帕", ["在 iPhone 上安装卡帕。", "点“在卡帕中兑换”，或在“我的 › 输入兑换码”粘贴。", "点兑换，马上到账。"], "这个链接没有兑换码，请让对方再发一次。"),
-    "zh_hant": ("你收到一組卡帕兌換碼", "在卡帕（聊聊天就能做照片的 AI 照相館）中兌換這組碼，就能獲得點數或禮物。", "兌換碼", "複製兌換碼", "已複製！", "在卡帕中兌換", "取得卡帕", ["在 iPhone 上安裝卡帕。", "點「在卡帕中兌換」，或在「個人檔案 › 輸入兌換碼」貼上。", "點兌換，馬上入帳。"], "這個連結沒有兌換碼，請對方再傳一次。"),
-    "es": ("Tienes un código de Capa", "Canjea este código en Capa, el estudio de fotos con IA con el que solo charlas, y recibe créditos o un regalo.", "Código", "Copiar código", "¡Copiado!", "Canjear en Capa", "Obtener Capa", ["Instala Capa en tu iPhone.", "Toca Canjear en Capa o pega el código en Perfil › Introducir código.", "Toca Canjear y listo."], "Este enlace no tiene código. Pide que te lo envíen de nuevo."),
-    "fr": ("Vous avez reçu un code Capa", "Utilisez ce code dans Capa, le studio photo IA avec qui il suffit de discuter, pour recevoir des crédits ou un cadeau.", "Code", "Copier le code", "Copié !", "Utiliser dans Capa", "Obtenir Capa", ["Installez Capa sur votre iPhone.", "Touchez Utiliser dans Capa, ou collez le code dans Profil › Saisir un code.", "Touchez Valider : c'est à vous."], "Ce lien n'a pas de code. Demandez qu'on vous le renvoie."),
-    "de": ("Du hast einen Capa-Code", "Löse diesen Code in Capa ein, dem KI-Fotostudio, mit dem du einfach chattest, und hol dir Credits oder ein Geschenk.", "Code", "Code kopieren", "Kopiert!", "In Capa einlösen", "Capa holen", ["Installiere Capa auf deinem iPhone.", "Tippe auf In Capa einlösen oder füge den Code unter Profil › Code eingeben ein.", "Auf Einlösen tippen, fertig."], "Dieser Link hat keinen Code. Lass ihn dir noch einmal schicken."),
-    "pt_br": ("Você recebeu um código da Capa", "Resgate este código na Capa, o estúdio de fotos com IA em que você só conversa, e ganhe créditos ou um presente.", "Código", "Copiar código", "Copiado!", "Resgatar na Capa", "Baixar a Capa", ["Instale a Capa no seu iPhone.", "Toque em Resgatar na Capa ou cole o código em Perfil › Inserir código.", "Toque em Resgatar e pronto."], "Este link não tem código. Peça para enviarem de novo."),
+    "en": ("You've got a Capa code", "Enter this code in Capa, the AI photo studio you just chat with, to get credits or a gift.", "Code", "Copy code", "Copied!", "Enter in Capa", "Get Capa", ["Get Capa on your phone.", "Tap Enter in Capa, or paste the code in Profile › Enter code.", "Tap Redeem and it's yours."], "This link has no code. Ask for it to be sent again."),
+    "ko": ("카파 코드가 도착했어요", "대화만 하면 사진을 만들어 주는 AI 사진 스튜디오 카파에서 이 코드를 등록하면 크레딧이나 선물을 받아요.", "코드", "코드 복사", "복사했어요!", "카파에서 등록하기", "카파 받기", ["휴대폰에 카파를 설치해요.", "카파에서 등록하기를 누르거나, 프로필 › 코드 입력에 코드를 붙여 넣어요.", "등록을 누르면 바로 받아요."], "코드가 없는 링크예요. 다시 보내 달라고 해 주세요."),
+    "ja": ("カパのコードが届きました", "話すだけで写真を作れるAIフォトスタジオ「カパ」でこのコードを登録すると、クレジットやプレゼントがもらえます。", "コード", "コードをコピー", "コピーしました！", "カパで登録", "カパを入手", ["スマートフォンにカパを入れます。", "「カパで登録」をタップするか、プロフィール › コードを入力 にコードを貼り付けます。", "登録をタップすればすぐに受け取れます。"], "このリンクにはコードがありません。もう一度送ってもらってください。"),
+    "zh_hans": ("你收到了一个卡帕兑换码", "在卡帕（聊聊天就能做照片的 AI 照相馆）中兑换这个码，即可获得点数或礼物。", "兑换码", "复制兑换码", "已复制！", "在卡帕中兑换", "获取卡帕", ["在手机上安装卡帕。", "点“在卡帕中兑换”，或在“我的 › 输入兑换码”粘贴。", "点兑换，马上到账。"], "这个链接没有兑换码，请让对方再发一次。"),
+    "zh_hant": ("你收到一組卡帕兌換碼", "在卡帕（聊聊天就能做照片的 AI 照相館）中兌換這組碼，就能獲得點數或禮物。", "兌換碼", "複製兌換碼", "已複製！", "在卡帕中兌換", "取得卡帕", ["在手機上安裝卡帕。", "點「在卡帕中兌換」，或在「個人檔案 › 輸入兌換碼」貼上。", "點兌換，馬上入帳。"], "這個連結沒有兌換碼，請對方再傳一次。"),
+    "es": ("Tienes un código de Capa", "Canjea este código en Capa, el estudio de fotos con IA con el que solo charlas, y recibe créditos o un regalo.", "Código", "Copiar código", "¡Copiado!", "Canjear en Capa", "Obtener Capa", ["Instala Capa en tu móvil.", "Toca Canjear en Capa o pega el código en Perfil › Introducir código.", "Toca Canjear y listo."], "Este enlace no tiene código. Pide que te lo envíen de nuevo."),
+    "fr": ("Vous avez reçu un code Capa", "Utilisez ce code dans Capa, le studio photo IA avec qui il suffit de discuter, pour recevoir des crédits ou un cadeau.", "Code", "Copier le code", "Copié !", "Utiliser dans Capa", "Obtenir Capa", ["Installez Capa sur votre téléphone.", "Touchez Utiliser dans Capa, ou collez le code dans Profil › Saisir un code.", "Touchez Valider : c'est à vous."], "Ce lien n'a pas de code. Demandez qu'on vous le renvoie."),
+    "de": ("Du hast einen Capa-Code", "Löse diesen Code in Capa ein, dem KI-Fotostudio, mit dem du einfach chattest, und hol dir Credits oder ein Geschenk.", "Code", "Code kopieren", "Kopiert!", "In Capa einlösen", "Capa holen", ["Installiere Capa auf deinem Smartphone.", "Tippe auf In Capa einlösen oder füge den Code unter Profil › Code eingeben ein.", "Auf Einlösen tippen, fertig."], "Dieser Link hat keinen Code. Lass ihn dir noch einmal schicken."),
+    "pt_br": ("Você recebeu um código da Capa", "Resgate este código na Capa, o estúdio de fotos com IA em que você só conversa, e ganhe créditos ou um presente.", "Código", "Copiar código", "Copiado!", "Resgatar na Capa", "Baixar a Capa", ["Instale a Capa no seu celular.", "Toque em Resgatar na Capa ou cole o código em Perfil › Inserir código.", "Toque em Resgatar e pronto."], "Este link não tem código. Peça para enviarem de novo."),
 }
 
 
@@ -613,8 +613,10 @@ APP = {
 def app_page(mod, prefix):
     title, lead, ios, android, soon, beta, android_soon = APP[mod]
     ios_btn = (f'<a class="btn btn-primary" id="get-ios" href="{APP_STORE_URL}">{esc(ios)}</a>' if APP_STORE_LIVE
-               else f'<a class="btn btn-primary" href="{base(prefix)}support/">{esc(beta)}</a>')
-    play_btn = f'\n        <a class="btn btn-ghost" id="get-play" href="https://play.google.com/store/apps/details?id={PLAY_PACKAGE}">{esc(android)}</a>' if PLAY_LIVE else ""
+               else f'<a class="btn btn-{"ghost" if PLAY_LIVE else "primary"}" href="{base(prefix)}support/#beta">{esc(beta)}</a>')
+    play_btn = f'<a class="btn btn-{"ghost" if APP_STORE_LIVE else "primary"}" id="get-play" href="https://play.google.com/store/apps/details?id={PLAY_PACKAGE}">{esc(android)}</a>' if PLAY_LIVE else ""
+    # The store that is live comes first; with both live, the App Store does.
+    buttons = "\n        ".join(b for b in ((ios_btn, play_btn) if APP_STORE_LIVE else (play_btn, ios_btn)) if b)
     notes = "".join(f'\n      <p class="note">{esc(t)}</p>' for t, on in ((soon, not APP_STORE_LIVE), (android_soon, not PLAY_LIVE)) if on)
     return f"""  <section class="doc invite app-page" aria-labelledby="app-title">
     <div class="wrap">
@@ -622,7 +624,7 @@ def app_page(mod, prefix):
       <h1 id="app-title">{esc(title)}</h1>
       <p class="lead">{esc(lead)}</p>
       <div class="cta-row">
-        {ios_btn}{play_btn}
+        {buttons}
       </div>{notes}
     </div>
   </section>

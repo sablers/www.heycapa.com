@@ -11,11 +11,12 @@ C = {
     "home": {
         "title": "Capa: KI-Fotostudio · Passbilder, Profilfotos und Tierporträts im Chat",
         "desc": "Capa ist eine schwarze Robbe mit Kamera. Sag ihr, was du brauchst, und sie macht aus deinen eigenen Fotos Pass- und Bewerbungsbilder, Profilfotos und Porträts deines Haustiers.",
-        "eyebrow": "Capa: AI Photo Studio · für iPhone",
+        "eyebrow": "Capa: AI Photo Studio · für iPhone und Android",
         "h1": "Sag Capa einfach,<br>welches Foto du brauchst",
         "lead": "Capa ist eine kleine schwarze Robbe mit Kamera. Schreib ihr, schick ein oder zwei Fotos, und sie macht dir Passbilder, Profilfotos und Porträts deines Haustiers.",
-        "cta": ["Bei der Beta mitmachen", "Was Capa kann"],
-        "note": "Jetzt in der TestFlight-Beta. Bald im App Store.",
+        "cta": ["Capa holen", "Was Capa kann"],
+        "note": "Jetzt bei Google Play. Für iPhone läuft die TestFlight-Beta, bald auch im App Store.",
+        "note_soon": "Für iPhone läuft die TestFlight-Beta. Bald im App Store und bei Google Play.",
         "alts": ["Chat mit Capa: Profilfoto, Hochskalieren, Kunststil oder Haustierfoto auswählen", "Zwei fertige Passbilder mit Download-Buttons"],
         "what": ["Was Capa macht", "Ein Gespräch, jede Art von Foto", "Keine Menüs zum Lernen. Sag es so, wie du es einem Fotografen sagen würdest."],
         "kinds": [
@@ -47,7 +48,7 @@ C = {
         "meta": "Wir antworten in der Regel innerhalb von zwei Werktagen.",
         "email": "E-Mail",
         "email_note": "Bitte nenne dein Smartphone-Modell, die iOS- oder Android-Version und die App-Version (ganz unten im Tab Profil). Wenn ein Foto misslungen ist, sag uns, was du dir gewünscht hattest.",
-        "beta": ["Bei der Beta mitmachen", "Capa ist in der TestFlight-Beta. Schick uns die E-Mail-Adresse deiner Apple-ID, die du für TestFlight nutzt, und wir senden dir eine Einladung."],
+        "beta": ["Bei der iPhone-Beta mitmachen", "Capa für iPhone ist in der TestFlight-Beta. Schick uns die E-Mail-Adresse deiner Apple-ID, die du für TestFlight nutzt, und wir senden dir eine Einladung."],
         "faq_h": "Häufige Fragen",
         "faq": [
             ["Wie funktionieren Credits?", "Jedes Foto kostet Credits: meist 10, beim Hochskalieren 5. Frag Capa vor dem Start einfach nach dem Preis. Berechnet werden nur die Fotos, die tatsächlich fertig werden – ein misslungenes Foto kostet nichts. Abos bringen jeden Monat Credits, und Credit-Pakete verfallen nie."],

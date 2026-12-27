@@ -11,11 +11,12 @@ C = {
     "home": {
         "title": "Capa: estudio de fotos con IA · Fotos de carnet, de perfil y de mascotas con solo pedirlas",
         "desc": "Capa es una foca negra con una cámara. Dile qué necesitas y, a partir de tus propias fotos, te hace fotos de carnet y pasaporte, retratos de perfil y fotos de tu mascota.",
-        "eyebrow": "Capa: AI Photo Studio · para iPhone",
+        "eyebrow": "Capa: AI Photo Studio · para iPhone y Android",
         "h1": "Dile a Capa<br>qué foto necesitas",
         "lead": "Capa es una pequeña foca negra con una cámara. Habla con ella, mándale una o dos fotos y te prepara fotos de carnet y pasaporte, retratos de perfil y fotos de tu mascota.",
-        "cta": ["Únete a la beta", "Qué puede hacer"],
-        "note": "En beta en TestFlight. Muy pronto en el App Store.",
+        "cta": ["Obtener Capa", "Qué puede hacer"],
+        "note": "Ya disponible en Google Play. En iPhone está en beta en TestFlight y llegará muy pronto al App Store.",
+        "note_soon": "En iPhone está en beta en TestFlight. Llegará muy pronto al App Store y a Google Play.",
         "alts": ["Chat con Capa: elegir foto de perfil, mejorar calidad, estilo artístico o foto de mascota", "Dos fotos de pasaporte terminadas con botones de descarga"],
         "what": ["Lo que hace Capa", "Una conversación, cualquier tipo de foto", "Sin menús que aprender. Pídelo como se lo pedirías a un fotógrafo."],
         "kinds": [
@@ -47,7 +48,7 @@ C = {
         "meta": "Solemos responder en un plazo de dos días hábiles.",
         "email": "Correo",
         "email_note": "Indícanos el modelo de tu teléfono, la versión de iOS o Android y la versión de la app (al final de la pestaña Perfil). Si una foto salió mal, cuéntanos qué habías pedido.",
-        "beta": ["Únete a la beta", "Capa está en beta en TestFlight. Escríbenos con el correo del Apple ID que usas en TestFlight y te enviaremos una invitación."],
+        "beta": ["Únete a la beta para iPhone", "Capa para iPhone está en beta en TestFlight. Escríbenos con el correo del Apple ID que usas en TestFlight y te enviaremos una invitación."],
         "faq_h": "Preguntas frecuentes",
         "faq": [
             ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Puedes preguntarle el precio a Capa antes de empezar. Solo se cobran las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
