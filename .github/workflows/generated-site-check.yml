@@ -2,13 +2,15 @@ name: Check generated site
 
 on:
   pull_request:
-    paths:
-      - 'tools/**'
-      - 'site/**'
-      - '.github/workflows/generated-site-check.yml'
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: generated-site-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   generated:
