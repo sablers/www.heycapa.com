@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -165,6 +166,7 @@ w.addEventListener('unhandledrejection',function(e){report(e.reason);});
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Sablers. Capa est une app Sablers.</span>
+    <label data-marketing-analytics hidden><input type="checkbox" autocomplete="off"> Facultatif : autoriser la mesure d’audience Google (sans publicité)</label>
     <nav><a href="/fr/">Accueil</a> <a href="/fr/support/">Aide</a> <a href="/fr/privacy/">Confidentialité</a> <a href="/fr/terms/">Conditions</a> <a href="mailto:support@sablers.com">support@sablers.com</a></nav>
   </div>
 </footer>
@@ -173,5 +175,6 @@ document.querySelectorAll('.lang-menu a[data-lang]').forEach(function(a){a.addEv
 document.addEventListener('click',function(e){var d=document.querySelector('.lang-menu');if(d&&d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',function(e){var d=document.querySelector('.lang-menu');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
 </script>
+<script defer src="/assets/marketing-analytics.js"></script>
 </body>
 </html>

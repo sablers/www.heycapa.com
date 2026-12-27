@@ -23,3 +23,9 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - Errors: `errors_script()` in `tools/build.py` loads PostHog only after a page hits a JavaScript error and sends that error alone (no page views, cookies or storage). The privacy policy's "This website" section and its table row describe exactly this; change them together.
 - Local preview: `cd site && python3 -m http.server 8000`.
 - Contact: support@sablers.com (support), dev@sablers.com (development).
+
+
+## Optional website analytics
+
+- GA4 is restricted to the nine public language home pages only. The local checkbox starts off every page visit; there is no Google tag or network request before opting in. Query/fragment URLs, app routes and invitation/child/video/authentication pages remain excluded. Unchecking disables the tag and reloads; no account ID, ads, enhanced conversions or referring page is included. Existing error-only instrumentation is unchanged.
+- The verified Capa public Web stream (`www.heycapa.com`, property 570773892, stream 16635732514, Measurement ID `G-ZCKF8JLR8J`) is pinned in `site/assets/marketing-analytics.js`; Enhanced Measurement is off, and Google signals and user-provided data are off. Advertising consent and personalization are denied by the Web loader. Do not change existing native stream settings; do not connect this Web tag to advertising destinations. No other analytics vendors are introduced. Test with a synthetic tag ID and networkless fixture, not live tracking events. See [Google consent](https://developers.google.com/tag-platform/security/guides/consent), [privacy](https://developers.google.com/tag-platform/security/guides/privacy), [manual pageviews](https://developers.google.com/analytics/devguides/collection/ga4/views).
