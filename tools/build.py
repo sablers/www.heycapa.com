@@ -23,6 +23,8 @@ scratch = tempfile.TemporaryDirectory(prefix="capa-site-check-") if args.check e
 ROOT = Path(scratch.name) if scratch else SITE
 DOMAIN = "https://www.heycapa.com"
 EMAIL = "support@sablers.com"
+PHONE = "010-5810-7614"  # business line, shown on the Korean privacy policy and terms
+PHONE_TEL = "+821058107614"
 # Search engine ownership tags (Google Search Console, Naver Search Advisor, Bing Webmaster).
 # Paste the content="" value each one gives you; empty ones are left out.
 # Naver is written on every page (a first visit to the English home redirects by browser
@@ -412,7 +414,7 @@ def support(mod, prefix):
 
 def block(text):
     """A legal section body: plain text, a leading list, or text with a list inside."""
-    text = text.replace("{email}", EMAIL)
+    text = text.replace("{email}", EMAIL).replace("{phone}", PHONE).replace("{tel}", PHONE_TEL)
     if text.startswith("<ul"):
         return text
     if "<ul>" in text:
