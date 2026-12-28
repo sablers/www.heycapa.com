@@ -66,7 +66,7 @@ C = {
         "title": "Privacy Policy · Capa",
         "desc": "How Capa: AI Photo Studio handles your photos and personal data.",
         "h1": "Privacy Policy",
-        "intro": "This policy explains how Sablers (“we”) handles information in <strong>Capa: AI Photo Studio</strong> (“Capa”), our app for iPhone and Android. Capa makes photos from the pictures you send, so we keep as little as we can, for as short a time as we can.",
+        "intro": "This policy explains how Sable Bandits (Sablers) (“we”) handles information in <strong>Capa: AI Photo Studio</strong> (“Capa”), our app for iPhone and Android. Capa makes photos from the pictures you send, so we keep as little as we can, for as short a time as we can.",
         "table_h": "What we collect",
         "table": [
             ["Data", "Why", "How long"],
@@ -104,7 +104,7 @@ C = {
         "title": "Terms of Use · Capa",
         "desc": "Terms of use for Capa: AI Photo Studio.",
         "h1": "Terms of Use",
-        "intro": "These terms apply to <strong>Capa: AI Photo Studio</strong>, provided by Sablers. By using Capa you agree to them. If you use the iPhone app, you also agree to Apple’s Standard Licensed Application End User License Agreement.",
+        "intro": "These terms apply to <strong>Capa: AI Photo Studio</strong>, provided by Sable Bandits (Sablers). By using Capa you agree to them. If you use the iPhone app, you also agree to Apple’s Standard Licensed Application End User License Agreement.",
         "sections": [
             ["Guests and accounts", "You can chat with Capa and make photos as a guest. An account, created with Sign in with Apple or Google, is optional. Keep your account secure; you are responsible for activity on it."],
             ["Your photos", "You keep the rights to the photos you send and the results you create. You let us process them only to provide the service. Upload only photos you have the right to use, and never photos of other people without their consent."],

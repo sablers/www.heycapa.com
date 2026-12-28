@@ -66,7 +66,7 @@ C = {
         "title": "Politique de confidentialité · Capa",
         "desc": "Comment Capa: AI Photo Studio traite vos photos et vos données personnelles.",
         "h1": "Politique de confidentialité",
-        "intro": "Cette politique explique comment Sablers (« nous ») traite les informations dans <strong>Capa: AI Photo Studio</strong> (« Capa »), notre app pour iPhone et Android. Capa crée des photos à partir des images que vous envoyez : nous en gardons donc le moins possible, le moins longtemps possible.",
+        "intro": "Cette politique explique comment Sable Bandits (Sablers) (« nous ») traite les informations dans <strong>Capa: AI Photo Studio</strong> (« Capa »), notre app pour iPhone et Android. Capa crée des photos à partir des images que vous envoyez : nous en gardons donc le moins possible, le moins longtemps possible.",
         "table_h": "Les données que nous collectons",
         "table": [
             ["Données", "Pourquoi", "Durée"],
@@ -103,7 +103,7 @@ C = {
         "title": "Conditions d’utilisation · Capa",
         "desc": "Conditions d’utilisation de Capa: AI Photo Studio.",
         "h1": "Conditions d’utilisation",
-        "intro": "Ces conditions s’appliquent à <strong>Capa: AI Photo Studio</strong>, proposée par Sablers. En utilisant Capa, vous acceptez ces conditions. Si vous utilisez l’app iPhone, vous acceptez aussi le Contrat de licence utilisateur final standard d’Apple.",
+        "intro": "Ces conditions s’appliquent à <strong>Capa: AI Photo Studio</strong>, proposée par Sable Bandits (Sablers). En utilisant Capa, vous acceptez ces conditions. Si vous utilisez l’app iPhone, vous acceptez aussi le Contrat de licence utilisateur final standard d’Apple.",
         "sections": [
             ["Invités et comptes", "Vous pouvez discuter avec Capa et créer des photos en invité. Le compte, créé avec Apple ou Google, est facultatif. Protégez l’accès à votre compte : vous êtes responsable de son utilisation."],
             ["Vos photos", "Vous conservez les droits sur les photos envoyées et sur les résultats créés. Vous nous autorisez à les traiter uniquement pour fournir le service. N’envoyez que des photos que vous avez le droit d’utiliser, et jamais de photos d’autres personnes sans leur consentement."],
