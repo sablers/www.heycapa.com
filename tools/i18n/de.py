@@ -66,7 +66,7 @@ C = {
         "title": "Datenschutzerklärung · Capa",
         "desc": "Wie Capa: AI Photo Studio mit deinen Fotos und personenbezogenen Daten umgeht.",
         "h1": "Datenschutzerklärung",
-        "intro": "Diese Erklärung beschreibt, wie Sablers („wir“) Daten in <strong>Capa: AI Photo Studio</strong> („Capa“), unserer App für iPhone und Android, verarbeitet. Capa erstellt Fotos aus den Bildern, die du schickst – deshalb speichern wir so wenig wie möglich, so kurz wie möglich.",
+        "intro": "Diese Erklärung beschreibt, wie Sable Bandits (Sablers) („wir“) Daten in <strong>Capa: AI Photo Studio</strong> („Capa“), unserer App für iPhone und Android, verarbeitet. Capa erstellt Fotos aus den Bildern, die du schickst – deshalb speichern wir so wenig wie möglich, so kurz wie möglich.",
         "table_h": "Welche Daten wir erheben",
         "table": [
             ["Daten", "Zweck", "Speicherdauer"],
@@ -103,7 +103,7 @@ C = {
         "title": "Nutzungsbedingungen · Capa",
         "desc": "Nutzungsbedingungen für Capa: AI Photo Studio.",
         "h1": "Nutzungsbedingungen",
-        "intro": "Diese Bedingungen gelten für <strong>Capa: AI Photo Studio</strong>, angeboten von Sablers. Mit der Nutzung von Capa stimmst du ihnen zu. Wenn du die iPhone-App nutzt, stimmst du auch Apples Standard-Endbenutzer-Lizenzvertrag (EULA) zu.",
+        "intro": "Diese Bedingungen gelten für <strong>Capa: AI Photo Studio</strong>, angeboten von Sable Bandits (Sablers). Mit der Nutzung von Capa stimmst du ihnen zu. Wenn du die iPhone-App nutzt, stimmst du auch Apples Standard-Endbenutzer-Lizenzvertrag (EULA) zu.",
         "sections": [
             ["Gäste und Konten", "Du kannst als Gast mit Capa chatten und Fotos erstellen. Ein Konto, das du mit Apple oder Google anlegst, ist freiwillig. Schütze dein Konto; du bist für die Aktivitäten darin verantwortlich."],
             ["Deine Fotos", "Die Rechte an den Fotos, die du schickst, und an den Ergebnissen bleiben bei dir. Du erlaubst uns, sie ausschließlich zur Bereitstellung des Dienstes zu verarbeiten. Lade nur Fotos hoch, die du verwenden darfst, und niemals Fotos anderer Personen ohne deren Einwilligung."],

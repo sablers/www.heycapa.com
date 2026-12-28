@@ -66,7 +66,7 @@ C = {
         "title": "隱私權政策 · 卡帕",
         "desc": "卡帕如何處理你的照片與個人資料。",
         "h1": "隱私權政策",
-        "intro": "本政策說明 Sablers（以下稱「我們」）如何在 iPhone 與 Android App <strong>Capa: AI Photo Studio</strong>（以下稱「卡帕」）中處理資料。卡帕會用你傳來的照片製作新照片，因此我們盡量少保存、盡量短保存。",
+        "intro": "本政策說明 Sable Bandits（Sablers，以下稱「我們」）如何在 iPhone 與 Android App <strong>Capa: AI Photo Studio</strong>（以下稱「卡帕」）中處理資料。卡帕會用你傳來的照片製作新照片，因此我們盡量少保存、盡量短保存。",
         "table_h": "我們蒐集的資料",
         "table": [
             ["資料", "用途", "保存期間"],
@@ -103,7 +103,7 @@ C = {
         "title": "使用條款 · 卡帕",
         "desc": "卡帕（Capa: AI Photo Studio）使用條款。",
         "h1": "使用條款",
-        "intro": "本條款適用於 Sablers 提供的 <strong>Capa: AI Photo Studio</strong>（以下稱「卡帕」）。使用卡帕即表示你同意本條款。使用 iPhone App 時，你也同意 Apple 標準授權應用程式終端使用者授權協議（EULA）。",
+        "intro": "本條款適用於 Sable Bandits（Sablers） 提供的 <strong>Capa: AI Photo Studio</strong>（以下稱「卡帕」）。使用卡帕即表示你同意本條款。使用 iPhone App 時，你也同意 Apple 標準授權應用程式終端使用者授權協議（EULA）。",
         "sections": [
             ["訪客與帳號", "訪客也可以和卡帕聊天並製作照片。透過 Apple 或 Google 註冊帳號是選擇性的。請妥善保管帳號，帳號下的活動由你負責。"],
             ["你的照片", "你傳送的照片和製作出的成品，權利歸你所有。我們只為提供服務而處理。請只上傳你有權使用的照片，未經他人同意，請勿上傳他人的照片。"],

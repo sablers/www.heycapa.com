@@ -66,7 +66,7 @@ C = {
         "title": "Política de privacidad · Capa",
         "desc": "Cómo trata Capa: AI Photo Studio tus fotos y tus datos personales.",
         "h1": "Política de privacidad",
-        "intro": "Esta política explica cómo Sablers («nosotros») trata la información en <strong>Capa: AI Photo Studio</strong> («Capa»), nuestra app para iPhone y Android. Capa crea fotos a partir de las imágenes que nos envías, por eso guardamos lo mínimo y durante el menor tiempo posible.",
+        "intro": "Esta política explica cómo Sable Bandits (Sablers) («nosotros») trata la información en <strong>Capa: AI Photo Studio</strong> («Capa»), nuestra app para iPhone y Android. Capa crea fotos a partir de las imágenes que nos envías, por eso guardamos lo mínimo y durante el menor tiempo posible.",
         "table_h": "Qué datos recogemos",
         "table": [
             ["Datos", "Para qué", "Cuánto tiempo"],
@@ -103,7 +103,7 @@ C = {
         "title": "Términos de uso · Capa",
         "desc": "Términos de uso de Capa: AI Photo Studio.",
         "h1": "Términos de uso",
-        "intro": "Estos términos se aplican a <strong>Capa: AI Photo Studio</strong>, ofrecida por Sablers. Al usar Capa aceptas estos términos. Si usas la app para iPhone, también aceptas el Contrato de Licencia de Usuario Final estándar de Apple.",
+        "intro": "Estos términos se aplican a <strong>Capa: AI Photo Studio</strong>, ofrecida por Sable Bandits (Sablers). Al usar Capa aceptas estos términos. Si usas la app para iPhone, también aceptas el Contrato de Licencia de Usuario Final estándar de Apple.",
         "sections": [
             ["Invitados y cuentas", "Puedes chatear con Capa y crear fotos como invitado. La cuenta, creada con Apple o Google, es opcional. Mantén tu cuenta segura; eres responsable de lo que se haga con ella."],
             ["Tus fotos", "Los derechos sobre las fotos que envías y los resultados que creas son tuyos. Solo nos permites tratarlos para prestarte el servicio. Sube únicamente fotos que tengas derecho a usar, y nunca fotos de otras personas sin su consentimiento."],
