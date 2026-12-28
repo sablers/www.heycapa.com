@@ -23,6 +23,7 @@ Landing, privacy policy, terms and support pages for **Capa: AI Photo Studio**, 
 - Errors: `errors_script()` in `tools/build.py` loads PostHog only after a page hits a JavaScript error and sends that error alone (no page views, cookies or storage). The privacy policy's "This website" section and its table row describe exactly this; change them together.
 - Local preview: `cd site && python3 -m http.server 8000`.
 - Contact: support@sablers.com (support), dev@sablers.com (development).
+- Business phone: `PHONE` in `tools/build.py`, shown only in the contact sections of the Korean privacy policy and terms. Korea's Personal Information Protection Act (Article 30) asks the policy to list a phone number or similar contact for the privacy officer.
 
 
 ## Optional website analytics
