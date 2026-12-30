@@ -6,7 +6,7 @@ C = {
     "lang_label": "Language",
     "footer": "© 2026 Sablers. Capa is made by Sablers.",
     "updated": "Last updated",
-    "privacy_date": "December 28, 2026",
+    "privacy_date": "December 31, 2026",
     "terms_date": "December 27, 2026",
     "home": {
         "title": "Capa: AI Photo Studio · ID, profile and pet photos by chat",
@@ -52,7 +52,7 @@ C = {
         "faq_h": "Questions",
         "faq": [
             ["How do credits work?", "Each photo costs credits: usually 10, and 5 for an upscale. Ask Capa for the price before you start. It only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire."],
-            ["Do I get free credits?", "Yes. You get 30 credits to start, once per phone, and 30 more the first time you sign in. They expire after 30 days."],
+            ["Do I get free credits?", "Yes. You get 30 credits to start, once per Apple Account on iPhone or once per phone on Android, and 30 more the first time you sign in. They expire after 30 days."],
             ["Do I need an account?", "No. You can chat and make photos without one. Sign in with Apple or Google when you want your credits and photos to follow you to another phone."],
             ["Will my ID photo be accepted?", "Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit."],
             ["Where are my photos stored?", "Your chat and Library are saved on your phone and on our server. Photos you send are deleted from our server automatically after 7 days. Results and chats are kept until you delete them in the app or delete your account. See the {privacy}."],
@@ -75,7 +75,7 @@ C = {
             ["Messages you type and Capa's replies", "To understand your request and reply, and so Capa can look up earlier chats and pick up from there", "Until you delete the messages in the app or delete your account. Messages from earlier app versions that can't delete from our server are not kept after the reply"],
             ["Apple or Google sign-in: account ID and email address", "To keep your account, credits and purchases across devices", "Until you delete your account"],
             ["A random device ID created by the app", "For guest mode, credits and abuse prevention", "Until you delete your account"],
-            ["Whether you already got free credits: one-way hashes of your Apple or Google account ID and of your Android device ID, and on iPhone a yes/no mark Apple keeps for us (DeviceCheck)", "To give free credits only once", "Kept after you delete your account or data"],
+            ["Whether you already got free credits: one-way hashes of your Apple or Google account ID, of your Android device ID, and on iPhone of the number the App Store gives your Apple Account for Capa (appTransactionID)", "To give free credits only once", "Kept after you delete your account or data"],
             ["Credits, purchases and task records (including what you asked for in a photo)", "To charge credits correctly", "Until you delete your account. What you asked for is deleted once you delete every photo from that task. Payment records are then kept for 5 years without anything that identifies you. If you never signed in or bought anything, we delete your data after 1 year without using the app"],
             ["Messages you send through Contact & feedback: the topic, your text, screenshots, app version and device, an email for the reply, and recent chat messages if you choose to include them", "To answer you, fix problems and, after review, make up for them with credits", "Until you delete your account (or sooner if you ask)"],
             ["How you use the app: screens you open, actions such as starting a photo or a purchase, app version, device model, OS, language, country and approximate location (city level, estimated from your IP address), what you bought and its price, plus error and crash reports (no photos or text)", "To see where the app works or breaks and improve it", "Up to 2 years"],

@@ -22,7 +22,7 @@ Capa is a little black seal with a camera. Chat with it, send a photo or two, an
 ## Questions
 
 - **How do credits work?** Each photo costs credits: usually 10, and 5 for an upscale. Ask Capa for the price before you start. It only charges for the photos it delivers, so a failed photo costs nothing. Plans add credits every month, and credit packs never expire.
-- **Do I get free credits?** Yes. You get 30 credits to start, once per phone, and 30 more the first time you sign in. They expire after 30 days.
+- **Do I get free credits?** Yes. You get 30 credits to start, once per Apple Account on iPhone or once per phone on Android, and 30 more the first time you sign in. They expire after 30 days.
 - **Do I need an account?** No. You can chat and make photos without one. Sign in with Apple or Google when you want your credits and photos to follow you to another phone.
 - **Will my ID photo be accepted?** Capa follows the size and background rules for the document you choose, but the issuing office always has the final say. Check the official requirements before you submit.
 - **Where are my photos stored?** Your chat and Library are saved on your phone and on our server. Photos you send are deleted from our server automatically after 7 days. Results and chats are kept until you delete them in the app or delete your account. See the privacy policy.

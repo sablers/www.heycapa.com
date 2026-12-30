@@ -6,7 +6,7 @@ C = {
     "lang_label": "Langue",
     "footer": "© 2026 Sablers. Capa est une app Sablers.",
     "updated": "Dernière mise à jour",
-    "privacy_date": "28 décembre 2026",
+    "privacy_date": "31 décembre 2026",
     "terms_date": "27 décembre 2026",
     "home": {
         "title": "Capa : studio photo IA · Photos d’identité, de profil et d’animaux, il suffit de demander",
@@ -52,7 +52,7 @@ C = {
         "faq_h": "Questions fréquentes",
         "faq": [
             ["Comment fonctionnent les crédits ?", "Chaque photo coûte des crédits : 10 en général, 5 pour un agrandissement. Vous pouvez demander le prix à Capa avant de commencer. Capa ne facture que les photos livrées : une photo ratée ne coûte rien. Les abonnements ajoutent des crédits chaque mois, et les packs de crédits n’expirent jamais."],
-            ["Y a-t-il des crédits gratuits ?", "Oui. Vous recevez 30 crédits pour commencer, une fois par téléphone, et 30 de plus à votre première connexion. Ils expirent au bout de 30 jours."],
+            ["Y a-t-il des crédits gratuits ?", "Oui. Vous recevez 30 crédits pour commencer, une seule fois (par compte Apple sur iPhone, par téléphone sur Android), et 30 de plus à votre première connexion. Ils expirent au bout de 30 jours."],
             ["Faut-il un compte ?", "Non. Vous pouvez discuter et créer des photos sans compte. Connectez-vous avec Apple ou Google pour retrouver vos crédits et vos photos sur un autre téléphone."],
             ["Ma photo d’identité sera-t-elle acceptée ?", "Capa respecte les règles de format et de fond du document choisi, mais c’est toujours l’administration qui a le dernier mot. Vérifiez les exigences officielles avant de la déposer."],
             ["Où sont stockées mes photos ?", "Votre discussion et votre Bibliothèque sont enregistrées sur votre téléphone et sur notre serveur. Les photos envoyées sont supprimées automatiquement du serveur au bout de 7 jours. Les résultats et les discussions sont conservés jusqu’à ce que vous les supprimiez dans l’app ou que vous supprimiez votre compte. Consultez la {privacy}."],
@@ -75,7 +75,7 @@ C = {
             ["Messages que vous écrivez et réponses de Capa", "Comprendre votre demande et répondre, et permettre à Capa de retrouver une discussion passée pour la poursuivre", "Jusqu’à ce que vous supprimiez les messages dans l’app ou votre compte. Les messages des anciennes versions de l’app, qui ne peuvent pas supprimer du serveur, ne sont pas conservés après la réponse"],
             ["Connexion Apple ou Google : identifiant de compte et adresse e-mail", "Conserver votre compte, vos crédits et vos achats d’un appareil à l’autre", "Jusqu’à la suppression du compte"],
             ["Un identifiant d’appareil aléatoire créé par l’app", "Mode invité, crédits et prévention des abus", "Jusqu’à la suppression du compte"],
-            ["Si vous avez déjà reçu des crédits gratuits : empreintes irréversibles (hash) de l’identifiant de votre compte Apple ou Google et de votre appareil Android et, sur iPhone, un simple oui/non qu’Apple conserve pour nous (DeviceCheck)", "N’offrir les crédits gratuits qu’une seule fois", "Conservé après la suppression du compte ou des données"],
+            ["Si vous avez déjà reçu des crédits gratuits : empreintes irréversibles (hash) de l’identifiant de votre compte Apple ou Google, de celui de votre appareil Android et, sur iPhone, du numéro que l’App Store attribue à votre compte Apple pour Capa (appTransactionID)", "N’offrir les crédits gratuits qu’une seule fois", "Conservé après la suppression du compte ou des données"],
             ["Crédits, achats et historique des tâches (y compris ce que vous avez demandé pour une photo)", "Décompter correctement les crédits", "Jusqu’à la suppression du compte. Votre demande est supprimée dès que vous supprimez toutes les photos de cette tâche. Les données de paiement sont ensuite conservées 5 ans sans rien qui vous identifie. Si vous ne vous êtes jamais connecté et n’avez rien acheté, vos données sont supprimées après 1 an sans utiliser l’app"],
             ["Ce que vous envoyez via Contact et avis : le sujet, votre texte, des captures, la version de l'app et l'appareil, un e-mail pour la réponse et, si vous le choisissez, les messages récents du chat", "Vous répondre, corriger les problèmes et, après vérification, vous dédommager en crédits", "Jusqu'à la suppression de votre compte (ou plus tôt sur demande)"],
             ["Votre utilisation de l’app : écrans ouverts, actions comme créer une photo ou effectuer un achat, version de l’app, modèle de l’appareil, système, langue, pays et position approximative (au niveau de la ville, estimée à partir de votre adresse IP), ce que vous avez acheté et son prix, ainsi que les rapports d’erreur et de plantage (sans photos ni textes)", "Comprendre ce qui fonctionne ou bloque dans l’app et l’améliorer", "Jusqu’à 2 ans"],

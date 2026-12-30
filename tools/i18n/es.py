@@ -6,7 +6,7 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. Capa es una app de Sablers.",
     "updated": "Última actualización",
-    "privacy_date": "28 de diciembre de 2026",
+    "privacy_date": "31 de diciembre de 2026",
     "terms_date": "27 de diciembre de 2026",
     "home": {
         "title": "Capa: estudio de fotos con IA · Fotos de carnet, de perfil y de mascotas con solo pedirlas",
@@ -52,7 +52,7 @@ C = {
         "faq_h": "Preguntas frecuentes",
         "faq": [
             ["¿Cómo funcionan los créditos?", "Cada foto cuesta créditos: normalmente 10, y 5 si es una mejora de calidad. Puedes preguntarle el precio a Capa antes de empezar. Solo se cobran las fotos que entrega, así que una foto fallida no cuesta nada. Los planes suman créditos cada mes y los packs de créditos no caducan."],
-            ["¿Hay créditos gratis?", "Sí. Recibes 30 créditos para empezar, una vez por móvil, y 30 más la primera vez que inicias sesión. Caducan a los 30 días."],
+            ["¿Hay créditos gratis?", "Sí. Recibes 30 créditos para empezar, una sola vez (por cuenta de Apple en iPhone, por móvil en Android), y 30 más la primera vez que inicias sesión. Caducan a los 30 días."],
             ["¿Necesito una cuenta?", "No. Puedes chatear y crear fotos sin cuenta. Inicia sesión con Apple o Google cuando quieras seguir con tus créditos y fotos en otro móvil."],
             ["¿Me aceptarán la foto de carnet?", "Capa sigue las normas de tamaño y fondo del documento que elijas, pero la decisión final siempre es del organismo que lo expide. Revisa los requisitos oficiales antes de presentarla."],
             ["¿Dónde se guardan mis fotos?", "Tu chat y tu Biblioteca se guardan en tu teléfono y en nuestro servidor. Las fotos que envías se borran del servidor automáticamente a los 7 días. Los resultados y los chats se conservan hasta que los borres en la app o elimines tu cuenta. Consulta la {privacy}."],
@@ -75,7 +75,7 @@ C = {
             ["Mensajes que escribes y respuestas de Capa", "Entender lo que pides y responder, y que Capa pueda consultar chats anteriores para continuar", "Hasta que borres los mensajes en la app o elimines tu cuenta. Los mensajes de versiones anteriores de la app, que no pueden borrar del servidor, no se guardan tras la respuesta"],
             ["Inicio de sesión con Apple o Google: identificador de cuenta y correo", "Mantener tu cuenta, créditos y compras entre dispositivos", "Hasta que elimines tu cuenta"],
             ["Un identificador aleatorio del dispositivo creado por la app", "Modo invitado, créditos y prevención de abusos", "Hasta que elimines tu cuenta"],
-            ["Si ya recibiste créditos gratis: hashes irreversibles del ID de tu cuenta de Apple o Google y del ID de tu dispositivo Android, y en iPhone una marca de sí o no que Apple guarda por nosotros (DeviceCheck)", "Dar los créditos gratis una sola vez", "Se conserva después de eliminar tu cuenta o tus datos"],
+            ["Si ya recibiste créditos gratis: hashes irreversibles del ID de tu cuenta de Apple o Google, del ID de tu dispositivo Android y, en iPhone, del número que el App Store asigna a tu cuenta de Apple para Capa (appTransactionID)", "Dar los créditos gratis una sola vez", "Se conserva después de eliminar tu cuenta o tus datos"],
             ["Créditos, compras y registro de tareas (incluido lo que pediste para cada foto)", "Cobrar los créditos correctamente", "Hasta que elimines tu cuenta. Lo que pediste se borra cuando borras todas las fotos de esa tarea. Después, los registros de pago se guardan 5 años sin nada que te identifique. Si no has iniciado sesión ni comprado nada, borramos tus datos tras 1 año sin usar la app"],
             ["Lo que envías en Contacto y comentarios: el tema, tu texto, capturas, la versión de la app y el dispositivo, un correo para responderte y los mensajes recientes del chat si decides incluirlos", "Para responderte, corregir problemas y, tras revisarlo, compensarte con créditos", "Hasta que elimines tu cuenta (o antes si lo pides)"],
             ["Cómo usas la app: pantallas que abres, acciones como crear una foto o comprar, versión de la app, modelo del dispositivo, sistema, idioma, país y ubicación aproximada (a nivel de ciudad, estimada a partir de tu dirección IP), qué compraste y su precio, además de informes de errores y fallos (sin fotos ni textos)", "Para ver qué funciona y qué falla en la app y mejorarla", "Hasta 2 años"],
