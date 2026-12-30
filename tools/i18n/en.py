@@ -96,7 +96,7 @@ C = {
             ["Your rights", "Depending on where you live, you may have the right to access, correct, delete or export your data, to object to or restrict processing, and to complain to your data protection authority. Email <a href=\"mailto:{email}\">{email}</a> and we will respond within 30 days."],
             ["Where data is processed", "Our server runs on infrastructure we operate. Our AI providers may process data in other countries, including the United States, with appropriate safeguards."],
             ["Children", "Capa is not directed at children under 13, or under the minimum age in your country. Please do not upload photos of other people without their permission."],
-            ["Changes", "When this policy changes, we publish the updated policy and its effective date here. It takes effect on the day we publish it."],
+            ["Changes", "If we change this policy we will update the date above, and let you know in the app about important changes."],
             ["Contact", "Sablers · <a href=\"mailto:{email}\">{email}</a>"],
         ],
     },
