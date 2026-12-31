@@ -6,7 +6,7 @@ C = {
     "lang_label": "語言",
     "footer": "© 2026 Sablers。卡帕由 Sablers 打造。",
     "updated": "最後更新",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "2026年12月31日",
     "terms_date": "2026年12月27日",
     "home": {
         "title": "卡帕：AI 照相館 · 聊一聊，證件照、大頭照、寵物照都搞定",

@@ -6,7 +6,7 @@ C = {
     "lang_label": "言語",
     "footer": "© 2026 Sablers. カパは Sablers が開発しています。",
     "updated": "最終更新日",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "2026年12月31日",
     "terms_date": "2026年12月27日",
     "home": {
         "title": "カパ: AI写真スタジオ · 証明写真もプロフィール写真もペット写真も、話すだけ",

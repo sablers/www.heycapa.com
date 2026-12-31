@@ -6,7 +6,7 @@ C = {
     "lang_label": "Idioma",
     "footer": "© 2026 Sablers. Capa es una app de Sablers.",
     "updated": "Última actualización",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "31 de diciembre de 2026",
     "terms_date": "27 de diciembre de 2026",
     "home": {
         "title": "Capa: estudio de fotos con IA · Fotos de carnet, de perfil y de mascotas con solo pedirlas",

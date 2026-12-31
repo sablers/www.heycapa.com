@@ -6,7 +6,7 @@ C = {
     "lang_label": "언어",
     "footer": "© 2026 Sablers. 카파는 Sablers가 만듭니다.",
     "updated": "최종 수정",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "2026년 12월 31일",
     "terms_date": "2026년 12월 28일",
     "home": {
         "title": "카파: AI 사진관 · 대화로 만드는 증명·프로필·반려동물 사진",

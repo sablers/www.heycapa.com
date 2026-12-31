@@ -6,7 +6,7 @@ C = {
     "lang_label": "Language",
     "footer": "© 2026 Sablers. Capa is made by Sablers.",
     "updated": "Last updated",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "December 31, 2026",
     "terms_date": "December 27, 2026",
     "home": {
         "title": "Capa: AI Photo Studio · ID, profile and pet photos by chat",

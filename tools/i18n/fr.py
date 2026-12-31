@@ -6,7 +6,7 @@ C = {
     "lang_label": "Langue",
     "footer": "© 2026 Sablers. Capa est une app Sablers.",
     "updated": "Dernière mise à jour",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "31 décembre 2026",
     "terms_date": "27 décembre 2026",
     "home": {
         "title": "Capa : studio photo IA · Photos d’identité, de profil et d’animaux, il suffit de demander",

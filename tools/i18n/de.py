@@ -6,7 +6,7 @@ C = {
     "lang_label": "Sprache",
     "footer": "© 2026 Sablers. Capa ist eine App von Sablers.",
     "updated": "Stand",
-    "privacy_date": "[YYYY-MM-DD]",
+    "privacy_date": "31. Dezember 2026",
     "terms_date": "27. Dezember 2026",
     "home": {
         "title": "Capa: KI-Fotostudio · Passbilder, Profilfotos und Tierporträts im Chat",
